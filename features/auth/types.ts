@@ -99,6 +99,7 @@ export const OTP_CHANNEL_KEY = 'otp:channel';
 export const OTP_SWITCH_COOLDOWN_KEY = 'otp:switchCooldownUntil';
 
 export const OTP_EMAIL_KEY = 'otp:email';
+export const OTP_PHONE_KEY = 'otp:phone';
 
 // Registration always sends the first code over WhatsApp.
 export const DEFAULT_OTP_CHANNEL: OtpChannel = 'whatsapp';
