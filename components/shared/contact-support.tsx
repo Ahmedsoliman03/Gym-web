@@ -21,6 +21,8 @@ const SUPPORT_PHONE = process.env.NEXT_PUBLIC_SUPPORT_PHONE || '201159133110';
  * instead of the `<ContactSupport>` component (e.g. inside a menu item that
  * already renders its own icon). */
 export const SUPPORT_WHATSAPP_URL = `https://wa.me/${SUPPORT_PHONE}`;
+export const SUPPORT_EMAIL = 'gymspot6@gmail.com';
+export const SUPPORT_EMAIL_URL = `mailto:${SUPPORT_EMAIL}`;
 
 /**
  * Generic "Contact support" link that opens a WhatsApp chat with the support

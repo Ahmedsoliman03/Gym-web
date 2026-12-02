@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ChevronDown, LifeBuoy, LogOut, User } from 'lucide-react';
+import { ChevronDown, LifeBuoy, LogOut, Mail, User } from 'lucide-react';
 import { Link } from '@/i18n/routing';
-import { SUPPORT_WHATSAPP_URL } from '@/components/shared/contact-support';
+import { SUPPORT_EMAIL, SUPPORT_EMAIL_URL, SUPPORT_WHATSAPP_URL } from '@/components/shared/contact-support';
 import { styles } from './navbar.styles';
 import type { AccountEntry } from './types';
 
@@ -156,7 +156,17 @@ export function UserMenu({
             role="menuitem"
           >
             <LifeBuoy size={16} />
-            {t('contactSupport')}
+            <span>{t('contactSupport')} (01159133110)</span>
+          </a>
+
+          <a
+            href={SUPPORT_EMAIL_URL}
+            onClick={closeMenu}
+            className={styles.userMenuItem}
+            role="menuitem"
+          >
+            <Mail size={16} />
+            <span dir="ltr">{SUPPORT_EMAIL}</span>
           </a>
 
           <div className={styles.userMenuDivider} />
