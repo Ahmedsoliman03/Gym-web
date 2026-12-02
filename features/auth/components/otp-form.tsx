@@ -14,6 +14,7 @@ import {
     OTP_CHANNEL_KEY,
     OTP_SWITCH_COOLDOWN_KEY,
     OTP_EMAIL_KEY,
+    OTP_PHONE_KEY,
     DEFAULT_OTP_CHANNEL,
 } from '../types';
 import type { OtpChannel } from '../types';
@@ -69,6 +70,7 @@ export default function OtpForm() {
     // Email is normally stashed in localStorage by the register step; a code
     // sent via email can also arrive pre-filled through the URL (see above).
     const [email, setEmail] = useState(urlEmail);
+    const [phone, setPhone] = useState('');
     const [otp, setOtp] = useState(() => Array.from({ length: 6 }, (_, i) => urlCode[i] ?? ''));
     const [timeLeft, setTimeLeft] = useState(OTP_TIMER_SECONDS);
     const [isExpired, setIsExpired] = useState(false);
@@ -96,6 +98,11 @@ export default function OtpForm() {
             } else {
                 router.replace('/register');
                 return;
+            }
+
+            const storedPhone = localStorage.getItem(OTP_PHONE_KEY);
+            if (storedPhone) {
+                setPhone(storedPhone);
             }
 
             const storedType = localStorage.getItem(OTP_CHANNEL_KEY);
@@ -138,6 +145,7 @@ export default function OtpForm() {
            
             localStorage.removeItem(OTP_TIMER_KEY);
             localStorage.removeItem(OTP_EMAIL_KEY);
+            localStorage.removeItem(OTP_PHONE_KEY);
             toast.success(t('Auth.registrationSuccess'));
             router.push('/login');
             return true;
@@ -265,6 +273,16 @@ export default function OtpForm() {
                             {otpType === 'whatsapp'
                                 ? t('Auth.channelHintWhatsapp')
                                 : t('Auth.channelHintEmail')}
+                            {otpType === 'whatsapp' && phone && (
+                                <span dir="ltr" className="mt-1 block font-bold text-white">
+                                    {phone}
+                                </span>
+                            )}
+                            {otpType === 'email' && email && (
+                                <span dir="ltr" className="mt-1 block font-bold text-white">
+                                    {email}
+                                </span>
+                            )}
                         </p>
 
                         <div className={styles.otpWrapper}>

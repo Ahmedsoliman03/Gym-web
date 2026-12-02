@@ -11,6 +11,7 @@ import {
     OTP_CHANNEL_KEY,
     OTP_SWITCH_COOLDOWN_KEY,
     OTP_EMAIL_KEY,
+    OTP_PHONE_KEY,
     DEFAULT_OTP_CHANNEL,
 } from '../types';
 import {
@@ -156,6 +157,7 @@ export default function RegisterForm() {
                         localStorage.removeItem(OTP_SWITCH_COOLDOWN_KEY);
                        
                         localStorage.setItem(OTP_EMAIL_KEY, values.email);
+                        localStorage.setItem(OTP_PHONE_KEY, values.phone);
                         clearFormDraft('draft:register');
                         toast.success(t('Auth.otpSent'));
                         router.push('/verify-otp');
