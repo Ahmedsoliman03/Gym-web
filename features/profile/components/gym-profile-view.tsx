@@ -17,6 +17,7 @@ import { useStartChatMutation } from "@/features/chat/services/chat.service";
 import { useChatSocket } from "@/features/chat/socket/chat-socket-provider";
 import { useBlockUserMutation } from "@/features/settings/services/blocks.service";
 import { usePlanGetStartedMutation } from "../services/profile.service";
+import { useProfileUser } from "../hooks/useProfileUser";
 import { StoryAvatarBadge } from "@/features/stories/components/story-avatar-badge";
 import { SPECIALIZATIONS } from "@/constants/specializations";
 import type { Story } from "@/features/stories/types";
@@ -157,8 +158,14 @@ export const GymProfileView = ({
       price: plan.salePrice || plan.price,
     });
 
+  const { profile } = useProfileUser();
+
   const handlePlanGetStarted = (plan: ProfilePlan) => {
     if (!plan.id) return;
+    if (!profile) {
+      router.push('/login');
+      return;
+    }
     planGetStarted.mutate(
       {
         ownerType: 'gym',
