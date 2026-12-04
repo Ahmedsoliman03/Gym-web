@@ -201,6 +201,9 @@ async function handleProxy(request: Request, params: { slug: string[] }) {
 
         const resHeaders = new Headers(response.headers);
         resHeaders.delete("set-cookie");
+        resHeaders.delete("content-encoding");
+        resHeaders.delete("content-length");
+        resHeaders.delete("transfer-encoding");
 
         if (!resHeaders.has("Content-Type")) {
             resHeaders.set("Content-Type", "application/json");
