@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Package, Search, SlidersHorizontal, Store, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { CustomSelect } from '@/components/ui/custom-select';
 import { useSupplementFilters, useSupplementProducts } from '../services/supplements.service';
 import type { SupplementProduct, SupplementQueryParams } from '../types';
 import { ProductCompareModal } from './product-compare-modal';
@@ -90,34 +91,41 @@ export function SupplementsView() {
             </div>
 
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-              <select
-                value={brand}
-                onChange={(e) => {
-                  setBrand(e.target.value);
-                  setPage(1);
-                }}
-                className="rounded-xl border border-white/10 bg-[#141821] px-3 py-3 text-sm text-white focus:border-primary/60 focus:outline-none"
-              >
-                <option value="">{t('allBrands')}</option>
-                {(filters?.brands ?? []).map((b) => (
-                  <option key={b.brand} value={b.brand}>
-                    {b.brand} ({b.count})
-                  </option>
-                ))}
-              </select>
+              <div className="w-44 sm:w-48">
+                <CustomSelect
+                  value={brand}
+                  onChange={(val) => {
+                    setBrand(val);
+                    setPage(1);
+                  }}
+                  placeholder={t('allBrands')}
+                  aria-label={t('allBrands')}
+                  options={[
+                    { label: t('allBrands'), value: '' },
+                    ...(filters?.brands ?? []).map((b) => ({
+                      label: `${b.brand} (${b.count})`,
+                      value: b.brand,
+                    })),
+                  ]}
+                />
+              </div>
 
-              <select
-                value={ordering}
-                onChange={(e) => {
-                  setOrdering(e.target.value as SupplementQueryParams['ordering']);
-                  setPage(1);
-                }}
-                className="rounded-xl border border-white/10 bg-[#141821] px-3 py-3 text-sm text-white focus:border-primary/60 focus:outline-none"
-              >
-                <option value="stores_desc">{t('sortStores')}</option>
-                <option value="price_asc">{t('sortPriceAsc')}</option>
-                <option value="price_desc">{t('sortPriceDesc')}</option>
-              </select>
+              <div className="w-44 sm:w-48">
+                <CustomSelect
+                  value={ordering ?? 'stores_desc'}
+                  onChange={(val) => {
+                    setOrdering(val as SupplementQueryParams['ordering']);
+                    setPage(1);
+                  }}
+                  placeholder={t('sortStores')}
+                  aria-label={t('sortStores')}
+                  options={[
+                    { label: t('sortStores'), value: 'stores_desc' },
+                    { label: t('sortPriceAsc'), value: 'price_asc' },
+                    { label: t('sortPriceDesc'), value: 'price_desc' },
+                  ]}
+                />
+              </div>
 
               <button
                 type="button"
