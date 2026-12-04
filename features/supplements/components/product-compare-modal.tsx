@@ -82,6 +82,8 @@ export function ProductCompareModal({ product, onClose }: ProductCompareModalPro
 
           {isLoading && offers.length === 0 ? (
             <div className="py-8 text-center text-sm text-foreground/50">{t('loadingOffers')}</div>
+          ) : offers.length === 0 ? (
+            <div className="py-8 text-center text-sm text-foreground/50">{t('emptySubtitle')}</div>
           ) : (
             offers.map((offer, idx) => {
               const isBest = idx === 0 && offer.inStock;
