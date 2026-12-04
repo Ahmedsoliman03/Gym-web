@@ -23,6 +23,8 @@ export function SupplementsView() {
   const t = useTranslations('Supplements');
   const [searchInput, setSearchInput] = useState('');
   const [debouncedQ, setDebouncedQ] = useState('');
+  const [maxPriceInput, setMaxPriceInput] = useState('');
+  const [debouncedMaxPrice, setDebouncedMaxPrice] = useState('');
   const [category, setCategory] = useState('all');
   const [brand, setBrand] = useState('');
   const [inStockOnly, setInStockOnly] = useState(true);
@@ -38,11 +40,20 @@ export function SupplementsView() {
     return () => clearTimeout(timer);
   }, [searchInput]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedMaxPrice(maxPriceInput.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [maxPriceInput]);
+
   const { data: filters } = useSupplementFilters();
   const { data, isLoading, isError } = useSupplementProducts({
     q: debouncedQ,
     category,
     brand,
+    maxPrice: debouncedMaxPrice,
     inStock: inStockOnly,
     ordering,
     page,
@@ -91,7 +102,7 @@ export function SupplementsView() {
             </div>
 
             <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5">
-              <div className="w-full sm:w-48">
+              <div className="w-full sm:w-44">
                 <CustomSelect
                   value={brand}
                   onChange={(val) => {
@@ -110,7 +121,7 @@ export function SupplementsView() {
                 />
               </div>
 
-              <div className="w-full sm:w-48">
+              <div className="w-full sm:w-44">
                 <CustomSelect
                   value={ordering ?? 'stores_desc'}
                   onChange={(val) => {
@@ -127,13 +138,24 @@ export function SupplementsView() {
                 />
               </div>
 
+              <input
+                type="number"
+                min={1}
+                inputMode="numeric"
+                value={maxPriceInput}
+                onChange={(e) => setMaxPriceInput(e.target.value)}
+                placeholder={t('maxPricePlaceholder')}
+                aria-label={t('maxPricePlaceholder')}
+                className="w-full sm:w-32 min-h-[44px] rounded-xl border-2 border-transparent bg-[#0D121F] px-3 py-2 text-sm font-bold text-white placeholder:text-foreground/40 placeholder:font-medium focus:border-primary/40 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              />
+
               <button
                 type="button"
                 onClick={() => {
                   setInStockOnly((v) => !v);
                   setPage(1);
                 }}
-                className={`col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl border px-3.5 py-2.5 text-xs font-bold transition cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl border px-3.5 py-2.5 text-xs font-bold transition cursor-pointer ${
                   inStockOnly
                     ? 'border-primary/50 bg-primary/15 text-primary'
                     : 'border-white/10 bg-white/[0.04] text-foreground/60'

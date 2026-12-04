@@ -56,6 +56,7 @@ export interface SupplementQueryParams {
   q?: string;
   category?: string;
   brand?: string;
+  maxPrice?: string;
   inStock?: boolean;
   ordering?: 'stores_desc' | 'price_asc' | 'price_desc';
   page?: number;

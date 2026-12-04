@@ -15,6 +15,7 @@ export const getSupplementProducts = async (
       q: params.q || undefined,
       category: params.category && params.category !== 'all' ? params.category : undefined,
       brand: params.brand || undefined,
+      max_price: params.maxPrice || undefined,
       in_stock: params.inStock ? 'true' : undefined,
       ordering: params.ordering || 'stores_desc',
       page: params.page || 1,
