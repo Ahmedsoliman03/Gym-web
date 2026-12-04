@@ -58,7 +58,7 @@ export interface AuthorGroup {
 }
 
 export interface StoriesBarProps {
-    userType: StoryAuthor['userType'];
+    userType?: StoryAuthor['userType'];
 }
 
 export interface StoryAvatarBadgeProps {

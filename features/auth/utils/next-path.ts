@@ -7,7 +7,10 @@ const AUTH_FLOW_PATHS = [
     '/complete-google-signup',
 ];
 
-const stripLocale = (path: string) => path.replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
+const stripBaseAndLocale = (path: string) =>
+    path
+        .replace(/^\/(platform|system)(?=\/|$)/, '')
+        .replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
 
 const isAuthFlowPath = (path: string) =>
     AUTH_FLOW_PATHS.some((authPath) => path === authPath || path.startsWith(`${authPath}/`));
@@ -17,7 +20,7 @@ export const normalizeAuthNextPath = (rawNext: string | null) => {
 
     try {
         const url = new URL(rawNext, 'http://gymspot.local');
-        const nextPath = stripLocale(url.pathname);
+        const nextPath = stripBaseAndLocale(url.pathname);
         if (isAuthFlowPath(nextPath)) return '/';
 
         return `${nextPath}${url.search}${url.hash}`;

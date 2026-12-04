@@ -50,7 +50,9 @@ export function StoriesBar({ userType }: StoriesBarProps) {
     const [openGroupKey, setOpenGroupKey] = useState<string | null>(null);
 
     const groups = useMemo(() => {
-        const filtered = (data ?? []).filter((s) => s?.author?.userType === userType);
+        const filtered = userType
+            ? (data ?? []).filter((s) => s?.author?.userType === userType)
+            : (data ?? []);
         const grouped = groupByAuthor(filtered);
         return [...grouped].sort((a, b) => {
             const aUnviewed = a.stories.some((s) => s?.isViewed === false) ? 1 : 0;
