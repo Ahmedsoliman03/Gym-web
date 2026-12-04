@@ -896,7 +896,7 @@
     "cat_amino_acids": "Amino Acids",
     "cat_fat_burner": "Fat Burners",
     "cat_vitamins_health": "Vitamins",
-    "storesBadge": "{count} stores",
+    "storesBadge": "{count, plural, one {# store} other {# stores}}",
     "startingFrom": "Lowest Price",
     "compare": "Compare",
     "availableInStores": "Available in {count} store(s)",
