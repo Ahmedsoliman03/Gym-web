@@ -78,7 +78,7 @@ export function SupplementsView() {
 
         {/* Search & Controls */}
         <div className="space-y-3">
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col lg:flex-row gap-2.5 sm:gap-3">
             <div className="relative flex-1">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-foreground/45" size={18} />
               <input
@@ -86,12 +86,12 @@ export function SupplementsView() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={t('searchPlaceholder')}
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] pl-10 pr-4 py-3 text-sm text-white placeholder:text-foreground/40 focus:border-primary/60 focus:outline-none"
+                className="w-full min-h-[44px] rounded-xl border border-white/10 bg-[#0D121F] pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-foreground/40 focus:border-primary/60 focus:outline-none"
               />
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-              <div className="w-44 sm:w-48">
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5">
+              <div className="w-full sm:w-48">
                 <CustomSelect
                   value={brand}
                   onChange={(val) => {
@@ -110,7 +110,7 @@ export function SupplementsView() {
                 />
               </div>
 
-              <div className="w-44 sm:w-48">
+              <div className="w-full sm:w-48">
                 <CustomSelect
                   value={ordering ?? 'stores_desc'}
                   onChange={(val) => {
@@ -133,7 +133,7 @@ export function SupplementsView() {
                   setInStockOnly((v) => !v);
                   setPage(1);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-3 text-xs font-bold transition cursor-pointer ${
+                className={`col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl border px-3.5 py-2.5 text-xs font-bold transition cursor-pointer ${
                   inStockOnly
                     ? 'border-primary/50 bg-primary/15 text-primary'
                     : 'border-white/10 bg-white/[0.04] text-foreground/60'
@@ -146,7 +146,7 @@ export function SupplementsView() {
           </div>
 
           {/* Category Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap py-0.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {CATEGORY_KEYS.map((cat) => {
               const active = category === cat;
               return (
