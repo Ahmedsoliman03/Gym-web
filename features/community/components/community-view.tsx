@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { useFeed } from '../services/community.service';
 import { AddCommunityPostButton } from './add-community-post-button';
 import { CommunityPostCard } from './community-post-card';
+import { StoriesBar } from '@/features/stories/components/stories-bar';
 
 const styles = {
   page: 'pt-20 sm:pt-24 pb-12 px-3 sm:px-6 md:px-12',
@@ -60,6 +61,7 @@ export function CommunityView() {
       />
 
       <div className={styles.inner}>
+        <StoriesBar />
         <AddCommunityPostButton />
 
         {isLoading ? (

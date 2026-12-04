@@ -29,13 +29,10 @@ export const getStories = async (): Promise<Story[]> => {
 };
 
 export const useStories = (enabled = true) => {
-
-    const isPossiblyLoggedIn =
-        typeof document !== 'undefined' && /(?:^|;\s*)user_type=/.test(document.cookie);
     return useQuery<Story[]>({
         queryKey: ['stories'],
         queryFn: getStories,
-        enabled: enabled && isPossiblyLoggedIn,
+        enabled,
     });
 };
 
@@ -91,12 +88,10 @@ export const getMyStories = async (): Promise<Story[]> => {
 };
 
 export const useMyStories = (enabled = true) => {
-    const isPossiblyLoggedIn =
-        typeof document !== 'undefined' && /(?:^|;\s*)user_type=/.test(document.cookie);
     return useQuery<Story[]>({
         queryKey: ['stories', 'mine'],
         queryFn: getMyStories,
-        enabled: enabled && isPossiblyLoggedIn,
+        enabled,
     });
 };
 
