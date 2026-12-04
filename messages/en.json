@@ -873,6 +873,7 @@
     "changePasswordSuccess": "Password changed successfully",
     "passwordMismatch": "Passwords do not match",
     "exercises": "Exercises",
+    "supplements": "Supplements",
     "nutrition": "Nutrition",
     "comingSoon": "Soon"
   },
