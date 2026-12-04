@@ -125,6 +125,15 @@ export function ProductCompareModal({ product, onClose }: ProductCompareModalPro
                       <div className="text-lg font-extrabold text-white">
                         {Number(offer.price).toLocaleString()} <span className="text-xs font-semibold text-foreground/70">{offer.currency}</span>
                       </div>
+                      {offer.originalCurrency &&
+                        offer.originalCurrency !== offer.currency &&
+                        offer.originalPrice && (
+                          <div className="text-[11px] font-semibold text-amber-300/90">
+                            {offer.originalCurrency === 'USD'
+                              ? `($${Number(offer.originalPrice).toLocaleString()} USD)`
+                              : `(${Number(offer.originalPrice).toLocaleString()} ${offer.originalCurrency})`}
+                          </div>
+                        )}
                       {offer.regularPrice && Number(offer.regularPrice) > Number(offer.price) && (
                         <div className="text-xs text-foreground/40 line-through">
                           {Number(offer.regularPrice).toLocaleString()} {offer.currency}

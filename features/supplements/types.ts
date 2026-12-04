@@ -7,6 +7,8 @@ export interface StoreOffer {
   price: string;
   regularPrice: string | null;
   currency: string;
+  originalPrice?: string | null;
+  originalCurrency?: string;
   inStock: boolean;
   productUrl: string;
   imageUrl: string;
