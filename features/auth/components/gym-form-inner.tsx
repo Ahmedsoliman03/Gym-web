@@ -53,7 +53,7 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
             setLicensePreview(URL.createObjectURL(file));
             setLicenseUploading(true);
             try {
-                const path = await uploadFile(file, 'gym_photo');
+                const path = await uploadFile(file, 'license');
                 setFieldValue('gymLicense', path);
             } catch { 
                 toast.error('Upload failed'); 
@@ -227,7 +227,7 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
                                 setLicensePreview(URL.createObjectURL(file));
                                 setLicenseUploading(true);
                                 try {
-                                    const path = await uploadFile(file, 'gym_photo');
+                                    const path = await uploadFile(file, 'license');
                                     setFieldValue('gymLicense', path);
                                 } catch { 
                                     toast.error('Upload failed'); 
