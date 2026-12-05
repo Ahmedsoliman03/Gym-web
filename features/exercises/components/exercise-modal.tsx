@@ -44,13 +44,17 @@ export function ExerciseModal({ exercise, onClose }: ExerciseModalProps) {
   if (!exercise) return null;
 
   const showImage = !!exercise.image && failedSlug !== exercise.slug;
+  const imageSrc =
+    exercise.image && exercise.image.startsWith("/") && !exercise.image.startsWith("/platform/")
+      ? `/platform${exercise.image}`
+      : exercise.image;
 
   return (
     <Modal isOpen={!!exercise} onClose={onClose} title={exercise.name}>
       <div className={styles.imageWrap}>
         {showImage ? (
           <Image
-            src={exercise.image!}
+            src={imageSrc!}
             alt={exercise.name}
             fill
             unoptimized
