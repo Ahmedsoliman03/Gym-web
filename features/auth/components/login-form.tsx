@@ -46,7 +46,7 @@ const styles = {
     submitButton: "w-full py-4 bg-primary text-black rounded-xl font-semibold shadow-lg shadow-primary/20 enabled:hover:scale-[1.01] enabled:active:scale-[0.99] transition-transform disabled:opacity-50 flex items-center justify-center gap-2 group cursor-pointer text-base uppercase",
     footer: "mt-8 pt-6 border-t border-white/5 space-y-6",
     actionGrid: "grid grid-cols-2 gap-3",
-    actionLink: "group flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.06] hover:border-primary/20 transition-all",
+    actionLink: "group flex flex-col items-center justify-center text-center gap-1.5 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.06] hover:border-primary/20 transition-all",
     actionLinkTitle: "text-primary font-bold text-sm",
     actionLinkSubtitle: "text-[9px] text-foreground/30 uppercase font-black group-hover:text-foreground/50 transition-colors",
     secondaryWrapper: "flex flex-col items-center gap-3",
