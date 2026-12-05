@@ -130,8 +130,8 @@ export function JobCard({ job, onApply, onEdit, onDelete, index }: JobCardProps)
     };
 
     const jobUrl = typeof window !== 'undefined'
-        ? `${window.location.origin}/${locale}/jobs/${job.id}`
-        : `/${locale}/jobs/${job.id}`;
+        ? `${window.location.origin}/platform/${locale}/jobs/${job.id}`
+        : `/platform/${locale}/jobs/${job.id}`;
 
     const myGymProfileId =
         profile?.userType === 'gym' ? profile.profile?.id : undefined;

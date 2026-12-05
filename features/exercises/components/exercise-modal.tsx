@@ -53,6 +53,7 @@ export function ExerciseModal({ exercise, onClose }: ExerciseModalProps) {
             src={exercise.image!}
             alt={exercise.name}
             fill
+            unoptimized
             sizes="(max-width: 640px) 100vw, 480px"
             className={styles.image}
             onError={() => setFailedSlug(exercise.slug)}

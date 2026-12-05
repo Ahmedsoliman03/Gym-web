@@ -229,7 +229,7 @@
     "title": "الفرص المهنية",
     "highlight": "المتميزة",
     "openOpportunities": "أدوار مهنية متاحة",
-    "description": "نبذة مختصرة...",
+    "description": "استكشف الفرص الوظيفية المتاحة في أفضل الصالات الرياضية.",
     "applyNow": "قدم الآن",
     "savePost": "حفظ",
     "sharePost": "مشاركة",
@@ -1208,6 +1208,8 @@
     "statusClosed": "مغلقة",
     "filterAll": "الكل",
     "filterOpen": "الوظائف المفتوحة",
+    "filterClosed": "الوظائف المغلقة",
+    "filterByJobTitle": "تصفية حسب المسمى الوظيفي",
     "filterByStatus": "تصفية حسب الحالة",
     "filterBySpecialization": "تصفية حسب التخصص"
   },

@@ -114,8 +114,8 @@ export function CommunityPostCard({
   };
   const toggleComments = () => setCommentsOpen((value) => !value);
   const postUrl = typeof window !== 'undefined'
-    ? `${window.location.origin}/${locale}/community/${post.id}`
-    : `/${locale}/community/${post.id}`;
+    ? `${window.location.origin}/platform/${locale}/community/${post.id}`
+    : `/platform/${locale}/community/${post.id}`;
   const postShareTitle = post.content?.slice(0, 80) || post.author.fullName;
   const shareLabelTarget =
     shareLabelMode === 'owner'

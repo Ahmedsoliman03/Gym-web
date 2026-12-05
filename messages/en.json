@@ -229,7 +229,7 @@
     "tag": "Career Paths",
     "highlight": "Feed",
     "openOpportunities": "Professional Roles Available",
-    "description": "Brief headline or note...",
+    "description": "Explore verified openings across top gyms and fitness studios.",
     "applyNow": "Apply Now",
     "savePost": "Save",
     "sharePost": "Share",
@@ -1208,6 +1208,8 @@
     "statusClosed": "Closed",
     "filterAll": "All",
     "filterOpen": "Open Jobs",
+    "filterClosed": "Closed Jobs",
+    "filterByJobTitle": "Filter by job title",
     "filterByStatus": "Filter by status",
     "filterBySpecialization": "Filter by specialization"
   },

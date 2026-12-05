@@ -218,7 +218,9 @@ export const useDeletePostMutation = () => {
                 (curr) => (Array.isArray(curr) ? curr.filter((p) => p.id !== postId) : curr),
             );
 
-            // Clear the detail cache for this post too.
+            // Clear detail and comments caches for this post before invalidating so deleted posts don't 404.
+            queryClient.cancelQueries({ queryKey: ['community', 'comments', postId] });
+            queryClient.removeQueries({ queryKey: ['community', 'comments', postId] });
             queryClient.removeQueries({ queryKey: ['community', 'post', postId] });
 
             // Refetch active community queries to ensure sync with server.
