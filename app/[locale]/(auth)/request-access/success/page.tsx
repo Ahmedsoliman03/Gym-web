@@ -76,7 +76,9 @@ export default function RequestAccessSuccessPage() {
             <div className={styles.content}>
                 <h1 className={styles.title}>{t('Auth.requestAccessSuccessTitle')}</h1>
                 <p className={styles.description}>
-                    {t('Auth.requestAccessSuccessDesc')}
+                    {method === 'whatsapp'
+                        ? t('Auth.requestAccessSuccessDescWhatsapp')
+                        : t('Auth.requestAccessSuccessDescEmail')}
                 </p>
             </div>
 
