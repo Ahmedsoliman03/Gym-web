@@ -228,6 +228,7 @@ export interface GalleryEditorProps {
     onChange: (images: EditableImage[]) => void;
     onUploadingChange?: (isUploading: boolean) => void;
     title?: string;
+    fileType?: import('@/hooks/use-r2-upload').FileType;
 }
 
 export interface CoachCredentialsProps {

@@ -11,6 +11,8 @@ import {
     GoogleSignupCompleteRequest,
     ResendOtpRequest,
     ResendActivationRequest,
+    ForgotPasswordRequest,
+    ResetPasswordRequest,
     RequestAccessResponse,
     UpdateCommunicationPreferenceRequest,
 } from '../types';
@@ -107,6 +109,28 @@ export const useResendActivationMutation = () => {
         mutationFn: async (values: ResendActivationRequest) => {
             const { data } = await api.post('/api/auth/resend-activation', values);
             return data;
+        },
+    });
+};
+
+export const useForgotPasswordMutation = () => {
+    return useMutation({
+        mutationFn: async (values: ForgotPasswordRequest) => {
+            const { data } = await api.post('/api/auth/forgot-password', values);
+            return data;
+        },
+    });
+};
+
+export const useResetPasswordMutation = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: async (values: ResetPasswordRequest) => {
+            const { data } = await api.post('/api/auth/reset-password', values);
+            return data;
+        },
+        onSuccess: (data) => {
+            syncAuthenticatedUser(queryClient, data.user);
         },
     });
 };

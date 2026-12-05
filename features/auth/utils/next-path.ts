@@ -2,6 +2,7 @@ const AUTH_FLOW_PATHS = [
     '/login',
     '/register',
     '/verify-otp',
+    '/forgot-password',
     '/request-access',
     '/activate',
     '/complete-google-signup',
