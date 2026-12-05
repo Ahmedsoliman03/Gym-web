@@ -133,8 +133,8 @@ export const GymProfileView = ({
 
   const [shareOpen, setShareOpen] = useState(false);
   const shareUrl = typeof window !== 'undefined' && data.id
-    ? `${window.location.origin}/${locale}/gyms/${data.id}`
-    : `/${locale}/gyms/${data.id ?? ''}`;
+    ? `${window.location.origin}/platform/${locale}/gyms/${data.id}`
+    : `/platform/${locale}/gyms/${data.id ?? ''}`;
 
   const [blockOpen, setBlockOpen] = useState(false);
 

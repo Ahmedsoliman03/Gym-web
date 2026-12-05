@@ -110,8 +110,8 @@ export const CoachProfileHeader = ({
 
   const [shareOpen, setShareOpen] = useState(false);
   const shareUrl = typeof window !== 'undefined' && coachId
-    ? `${window.location.origin}/${locale}/coaches/${coachId}`
-    : `/${locale}/coaches/${coachId ?? ''}`;
+    ? `${window.location.origin}/platform/${locale}/coaches/${coachId}`
+    : `/platform/${locale}/coaches/${coachId ?? ''}`;
 
   const [blockOpen, setBlockOpen] = useState(false);
 

@@ -52,7 +52,7 @@ export default function ExercisesPage() {
           onClick={() => handleTabChange("explorer")}
           className={`${styles.tabBtn} ${activeTab === "explorer" ? styles.tabActive : styles.tabIdle}`}
         >
-          {t("title")}
+          {`${t("title")} ${t("highlight")}`}
         </button>
         <button
           type="button"

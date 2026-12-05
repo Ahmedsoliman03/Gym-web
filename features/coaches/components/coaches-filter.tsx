@@ -1,6 +1,6 @@
 'use client';
 
-import { MapPin, X } from 'lucide-react';
+import { MapPin, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SpecializationDropdown } from './specialization-dropdown';
 import { ExperienceDropdown } from './experience-dropdown';
@@ -50,7 +50,7 @@ export function CoachesFilter({
         {/* Row 1: Search by name + Specialization + Experience */}
         <div className={styles.row}>
           <div className={styles.searchWrapper}>
-            <span className={styles.searchIcon}>search</span>
+            <Search size={20} className="text-foreground/30 shrink-0" />
             <input
               type="text"
               value={searchQuery}

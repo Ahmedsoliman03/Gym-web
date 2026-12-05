@@ -274,16 +274,12 @@ export const MessageComposer = ({
                
                 let label = '';
                 try {
-                    const basePath =
-                        typeof window !== 'undefined' && window.location.pathname.startsWith('/platform')
-                            ? '/platform'
-                            : '/platform';
                     let res = await fetch(
-                        `${basePath}/api/location?lat=${latitude}&lon=${longitude}&lang=${locale}`,
+                        `/api/location?lat=${latitude}&lon=${longitude}&lang=${locale}`,
                     );
-                    if (!res.ok && basePath) {
+                    if (!res.ok) {
                         res = await fetch(
-                            `/api/location?lat=${latitude}&lon=${longitude}&lang=${locale}`,
+                            `/platform/api/location?lat=${latitude}&lon=${longitude}&lang=${locale}`,
                         );
                     }
                     if (res.ok) {

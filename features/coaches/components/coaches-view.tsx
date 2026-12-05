@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { SearchX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCoaches } from '../services/coaches.service';
 import { useAutoLocationFilter } from '@/hooks/use-auto-location-filter';
@@ -132,9 +133,7 @@ export function CoachesView() {
             ) : filteredCoaches.length === 0 ? (
               <div className={styles.emptyState}>
                 <div className={styles.emptyIconWrapper}>
-                  <span className={styles.emptyIcon}>
-                    search_off
-                  </span>
+                  <SearchX size={48} className="text-foreground/20" />
                 </div>
                 <p className={styles.emptyText}>
                   {t('noCoaches')}
