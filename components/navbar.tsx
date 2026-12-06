@@ -51,6 +51,7 @@ export const Navbar = () => {
       if (!publicPaths.includes(pathname)) {
         router.push("/");
       }
+      router.refresh();
     } catch (err) {
       console.error("Logout failed:", err);
     }

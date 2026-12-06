@@ -23,13 +23,17 @@ export function CompleteProfileBanner() {
     (userType === 'coach' || userType === 'gym') && editCount === 0;
 
   useEffect(() => {
-    if (!shouldNudge) return;
+    if (!shouldNudge) {
+      setVisible(false);
+      setAnimatingOut(false);
+      return;
+    }
 
     const timer = setTimeout(() => setVisible(true), APPEAR_DELAY);
     return () => clearTimeout(timer);
   }, [shouldNudge]);
 
-  if (!visible) return null;
+  if (!visible || !shouldNudge) return null;
 
   const isRtl = locale === 'ar';
 
