@@ -1,6 +1,6 @@
 'use client';
 
-import { MapPin } from 'lucide-react';
+import { MapPin, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SPECIALIZATIONS } from '@/constants/specializations';
 import { Link } from '@/i18n/routing';
@@ -37,12 +37,16 @@ export function CoachCard({ coach, index }: { coach: Coach, index: number }) {
         <div className={styles.avatarWrap}>
           <div className={styles.avatarRing}>
             <div className={styles.avatarInner}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={coach.photo ?? "/default-coach.webp"}
-                alt={coach.fullName}
-                className={styles.avatarImg}
-              />
+              {coach.photo ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={coach.photo}
+                  alt={coach.fullName}
+                  className={styles.avatarImg}
+                />
+              ) : (
+                <User size={36} className="text-foreground/40" />
+              )}
             </div>
           </div>
         </div>

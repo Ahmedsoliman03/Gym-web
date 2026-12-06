@@ -1210,6 +1210,7 @@
     "filterOpen": "Open Jobs",
     "filterClosed": "Closed Jobs",
     "filterByJobTitle": "Filter by job title",
+    "filterByPost": "Filter by job post",
     "filterByStatus": "Filter by status",
     "filterBySpecialization": "Filter by specialization"
   },

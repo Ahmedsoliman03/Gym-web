@@ -9,11 +9,11 @@ import { buildProfileChecklist, type ChecklistKey } from '../checklist-sections'
 
 const styles = {
     fab:
-        'fixed bottom-6 right-6 z-[105] flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 border border-primary/40 transition-all active:scale-95 hover:brightness-110',
+        'fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 border border-primary/40 transition-all active:scale-95 hover:brightness-110',
     badge:
         'absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-black flex items-center justify-center border-2 border-background',
     panel:
-        'fixed bottom-24 right-6 z-[105] w-[88vw] max-w-xs rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-md shadow-2xl shadow-black/40 overflow-hidden',
+        'fixed bottom-24 right-6 z-40 w-[88vw] max-w-xs rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-md shadow-2xl shadow-black/40 overflow-hidden',
     header: 'flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-white/5',
     title: 'text-sm font-black text-foreground leading-tight',
     subtitle: 'text-[11px] font-bold text-foreground/50 mt-0.5',
