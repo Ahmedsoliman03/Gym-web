@@ -331,6 +331,7 @@ export const CoachEditForm = ({ profile }: CoachEditFormProps) => {
           images={formData.certifications}
           onChange={(next) => setFormData((prev) => ({ ...prev, certifications: next }))}
           onUploadingChange={setCertificationsUploading}
+          fileType="certification"
         />
 
         <TransformationEditor

@@ -146,3 +146,17 @@ export const getActivateProfileSchema = (t: Translator) => Yup.object().shape({
         .required(t('Validation.required', { field: t('Validation.confirmPassword') })),
     // agreement: Yup.boolean().oneOf([true], t('Validation.required', { field: t('Auth.membershipAgreement') })).required(),
 });
+
+export const getForgotPasswordSchema = (t: Translator) => Yup.object().shape({
+    email: getEmailSchema(t),
+});
+
+export const getResetPasswordSchema = (t: Translator) => Yup.object().shape({
+    otp: Yup.string()
+        .matches(/^\d{6}$/, t('Validation.min', { field: t('Validation.code'), min: 6 }))
+        .required(t('Validation.required', { field: t('Validation.code') })),
+    password: getPasswordSchema(t),
+    confirmPassword: Yup.string()
+        .oneOf([Yup.ref('password')], t('Validation.match'))
+        .required(t('Validation.required', { field: t('Validation.confirmPassword') })),
+});

@@ -40,7 +40,9 @@ const styles = {
     inputPassword: "w-full pl-10 pr-12 py-3 bg-foreground/5 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all outline-none",
     eyeButton: "absolute inset-y-0 right-0 pr-3 flex items-center text-foreground/30 hover:text-foreground/50 transition-colors cursor-pointer",
     error: "text-red-500 text-xs mt-1 px-1",
-    rememberRow: "flex items-center gap-2 px-1 select-none cursor-pointer w-fit",
+    rememberContainer: "flex items-center justify-between gap-2 px-1",
+    rememberRow: "flex items-center gap-2 select-none cursor-pointer w-fit",
+    forgotLink: "text-[13px] font-semibold text-primary hover:underline",
     rememberCheckbox: "w-4 h-4 rounded border-white/20 bg-foreground/5 accent-primary cursor-pointer",
     rememberLabel: "text-[13px] font-medium text-foreground/60",
     submitButton: "w-full py-4 bg-primary text-black rounded-xl font-semibold shadow-lg shadow-primary/20 enabled:hover:scale-[1.01] enabled:active:scale-[0.99] transition-transform disabled:opacity-50 flex items-center justify-center gap-2 group cursor-pointer text-base uppercase",
@@ -192,16 +194,21 @@ export default function LoginForm() {
                             <ErrorMessage name="password" component="div" className={styles.error} />
                         </div>
 
-                        <label className={styles.rememberRow}>
-                            <Field
-                                type="checkbox"
-                                name="remember"
-                                className={styles.rememberCheckbox}
-                            />
-                            <span className={styles.rememberLabel}>
-                                {t('Auth.rememberMe')}
-                            </span>
-                        </label>
+                        <div className={styles.rememberContainer}>
+                            <label className={styles.rememberRow}>
+                                <Field
+                                    type="checkbox"
+                                    name="remember"
+                                    className={styles.rememberCheckbox}
+                                />
+                                <span className={styles.rememberLabel}>
+                                    {t('Auth.rememberMe')}
+                                </span>
+                            </label>
+                            <Link href="/forgot-password" className={styles.forgotLink}>
+                                {t('Auth.forgotPassword')}
+                            </Link>
+                        </div>
 
                         <button
                             type="submit"

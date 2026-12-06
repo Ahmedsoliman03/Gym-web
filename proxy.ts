@@ -36,6 +36,7 @@ export default function proxy(request: NextRequest) {
         '/login',
         '/register',
         '/verify-otp',
+        '/forgot-password',
         '/request-access',
         '/activate',
         '/complete-google-signup',

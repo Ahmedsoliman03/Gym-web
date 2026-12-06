@@ -114,6 +114,23 @@ export interface ResendOtpRequest {
     email: string;
     verification_method: OtpChannel;
 }
+
+export interface ForgotPasswordRequest {
+    email: string;
+    verification_method?: OtpChannel;
+}
+
+export interface ResetPasswordRequest {
+    email: string;
+    otp: string;
+    password: string;
+    confirmPassword: string;
+}
+
+export const FORGOT_PASSWORD_EMAIL_KEY = 'forgotPassword:email';
+export const FORGOT_PASSWORD_TIMER_KEY = 'forgotPassword:timerUntil';
+export const FORGOT_PASSWORD_CHANNEL_KEY = 'forgotPassword:channel';
+export const FORGOT_PASSWORD_RESEND_COOLDOWN_KEY = 'forgotPassword:resendCooldownUntil';
 export interface UseResendCooldownOptions {
     /** localStorage key under which the absolute expiry timestamp is stored. */
     storageKey: string;
