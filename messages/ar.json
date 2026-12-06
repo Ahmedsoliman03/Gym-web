@@ -1210,6 +1210,7 @@
     "filterOpen": "الوظائف المفتوحة",
     "filterClosed": "الوظائف المغلقة",
     "filterByJobTitle": "تصفية حسب المسمى الوظيفي",
+    "filterByPost": "تصفية حسب إعلان الوظيفة",
     "filterByStatus": "تصفية حسب الحالة",
     "filterBySpecialization": "تصفية حسب التخصص"
   },

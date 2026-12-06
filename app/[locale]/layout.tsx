@@ -8,7 +8,6 @@ import { GeistSans } from 'geist/font/sans';
 import localFont from 'next/font/local';
 import '../globals.css';
 import { Metadata } from 'next';
-import { cookies } from 'next/headers';
 
 const almarai = localFont({
     src: [
@@ -115,9 +114,6 @@ export default async function LocaleLayout({
     }
 
     const messages = await getMessages();
-    const cookieStore = await cookies();
-    const token = cookieStore.get('access_token')?.value || cookieStore.get('token')?.value;
-    const isLoggedIn = !!token;
 
 
     return (
@@ -182,9 +178,9 @@ export default async function LocaleLayout({
                                 <Navbar />
                                 <OfflineIndicator />
                                 {children}
-                                {isLoggedIn && <ChatWrapper />}
-                                {isLoggedIn && <CompleteProfileBanner />}
-                                {isLoggedIn && <ProfileChecklist />}
+                                <ChatWrapper />
+                                <CompleteProfileBanner />
+                                <ProfileChecklist />
                                 <ScrollToTopButton />
 
                             </ThemeProvider>

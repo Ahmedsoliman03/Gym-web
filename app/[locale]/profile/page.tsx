@@ -58,7 +58,7 @@ export default function ProfilePage() {
           userId: profile.id,
           type: "coach",
           name: profile.fullName || coachProfile.name || "",
-          image: coachProfile.photo || coachProfile.profileImage || "/images/profile/marcus.png",
+          image: coachProfile.photo || coachProfile.profileImage || "",
           description: coachProfile.description || "",
           stats: [
             {
