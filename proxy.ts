@@ -69,7 +69,11 @@ export default function proxy(request: NextRequest) {
                     .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
                     .join('')
             );
-            return JSON.parse(jsonPayload);
+            const parsed = JSON.parse(jsonPayload);
+            if (typeof parsed?.exp === 'number' && parsed.exp * 1000 <= Date.now()) {
+                return null;
+            }
+            return parsed;
         } catch {
             return null;
         }
@@ -112,20 +116,22 @@ export default function proxy(request: NextRequest) {
     // 6. If there IS a session and user tries to access auth pages, redirect to the home page
     if (hasSession && isAuthPath) {
         const nextPath = normalizeNextPath(request.nextUrl.searchParams.get('next'));
+        if (nextPath) {
+            return NextResponse.redirect(new URL(nextPath, request.nextUrl.origin));
+        }
         const redirectUrl = request.nextUrl.clone();
-        redirectUrl.pathname = nextPath ?? `/${locale}`;
+        redirectUrl.pathname = `/${locale}`;
         return NextResponse.redirect(redirectUrl);
     }
 
     // 7. Enforce role-based access control if user is logged in
     if (hasSession && !isAuthPath) {
 
-        const jwtPayload = token ? decodeJwt(token) : null;
+        const jwtPayload = accessToken ? decodeJwt(accessToken) : null;
         const userType =
             jwtPayload?.userType ||
             jwtPayload?.user_type ||
-            jwtPayload?.role ||
-            request.cookies.get('user_type')?.value;
+            jwtPayload?.role;
 
         const isJobsPath =
             pathnameWithoutLocale === '/jobs' ||

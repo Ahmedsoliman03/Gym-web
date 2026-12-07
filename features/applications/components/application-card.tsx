@@ -156,7 +156,7 @@ export function ApplicationCard({ app }: ApplicationCardProps) {
     const jobId = app.job?.id;
 
     const openCv = () => {
-        if (!app.cv) return;
+        if (!app.cv || !/^(https?:\/\/|\/)/i.test(app.cv)) return;
         if (!app.cvViewed) markCvViewed.mutate(app.id);
         window.open(app.cv, '_blank', 'noopener,noreferrer');
     };
