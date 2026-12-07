@@ -88,16 +88,25 @@ export async function generateMetadata({
     };
 }
 
+import dynamic from 'next/dynamic';
 import { Navbar } from '@/components/navbar';
 import { ChatSocketProvider } from '@/features/chat/socket/chat-socket-provider';
-import { ScrollToTopButton } from '@/components/shared/scroll-to-top-button';
 import { Toaster } from 'react-hot-toast';
-import { OfflineIndicator } from '@/components/shared/offline-indicator';
-
 import { ChatWrapper } from '@/features/chat/components/chat-wrapper';
-import { CompleteProfileBanner } from '@/features/profile/components/complete-profile-banner';
-import { ProfileChecklist } from '@/features/profile/components/profile-checklist';
 import { ApiErrorMessagesProvider } from '@/components/providers/api-error-messages-provider';
+
+const OfflineIndicator = dynamic(() =>
+    import('@/components/shared/offline-indicator').then((m) => m.OfflineIndicator)
+);
+const CompleteProfileBanner = dynamic(() =>
+    import('@/features/profile/components/complete-profile-banner').then((m) => m.CompleteProfileBanner)
+);
+const ProfileChecklist = dynamic(() =>
+    import('@/features/profile/components/profile-checklist').then((m) => m.ProfileChecklist)
+);
+const ScrollToTopButton = dynamic(() =>
+    import('@/components/shared/scroll-to-top-button').then((m) => m.ScrollToTopButton)
+);
 
 
 export default async function LocaleLayout({

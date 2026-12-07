@@ -7,15 +7,18 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   basePath: '/platform',
   skipTrailingSlashRedirect: true,
+  poweredByHeader: false,
   experimental: {
     // Transform these barrel imports so only the icons/entrypoints actually used
     // are pulled into the module graph. lucide-react is already covered by Next's
     // built-in defaults; @fluentui/react-icons (a very large barrel) and the
     // @tanstack/* packages are not — this cuts compile time and prevents
     // over-inclusion in route bundles.
-    optimizePackageImports: ['@fluentui/react-icons', '@tanstack/react-query'],
+    optimizePackageImports: ['@fluentui/react-icons', '@tanstack/react-query', 'lucide-react', 'emoji-picker-react'],
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 86400,
     remotePatterns: [
       {
         protocol: 'https',
