@@ -25,22 +25,39 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'lh3.googleusercontent.com',
       },
-      {
-        protocol: 'http',
-        hostname: '127.0.0.1',
-        port: '8001',
-      },
-      {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '8001',
-      },
+      ...(process.env.NODE_ENV !== 'production'
+        ? [
+            {
+              protocol: 'http' as const,
+              hostname: '127.0.0.1',
+              port: '8001',
+            },
+            {
+              protocol: 'http' as const,
+              hostname: 'localhost',
+              port: '8001',
+            },
+          ]
+        : []),
       {
         // wger exercise images (exercise DB integration)
         protocol: 'https',
         hostname: 'wger.de',
       }
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
+        ],
+      },
+    ];
   },
 };
 

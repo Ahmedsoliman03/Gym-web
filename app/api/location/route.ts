@@ -2,16 +2,30 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const lat = searchParams.get('lat');
-  const lon = searchParams.get('lon');
-  const lang = searchParams.get('lang') ?? 'en';
+  const latRaw = searchParams.get('lat');
+  const lonRaw = searchParams.get('lon');
+  const langParam = searchParams.get('lang');
+  const lang = langParam === 'ar' ? 'ar' : 'en';
 
-  if (!lat || !lon) {
+  const latNum = latRaw !== null ? Number(latRaw) : NaN;
+  const lonNum = lonRaw !== null ? Number(lonRaw) : NaN;
+  if (
+    !latRaw ||
+    !lonRaw ||
+    !Number.isFinite(latNum) ||
+    !Number.isFinite(lonNum) ||
+    latNum < -90 ||
+    latNum > 90 ||
+    lonNum < -180 ||
+    lonNum > 180
+  ) {
     return NextResponse.json(
-      { error: 'lat and lon are required' },
+      { error: 'Valid lat and lon are required' },
       { status: 400 }
     );
   }
+  const lat = String(latNum);
+  const lon = String(lonNum);
 
   try {
     const nominatimUrl = new URL(
@@ -70,8 +84,7 @@ export async function GET(request: NextRequest) {
         'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120',
       },
     });
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Unknown error';
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Failed to fetch location' }, { status: 500 });
   }
 }
