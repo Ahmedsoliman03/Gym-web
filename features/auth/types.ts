@@ -115,6 +115,20 @@ export interface ResendOtpRequest {
     verification_method: OtpChannel;
 }
 
+export interface UpdateOtpContactRequest {
+    currentEmail: string;
+    newEmail?: string;
+    newPhone?: string;
+    verification_method: OtpChannel;
+}
+
+export interface UpdateOtpContactResponse {
+    message: string;
+    email: string;
+    phone: string;
+    verification_method: OtpChannel;
+}
+
 export interface ForgotPasswordRequest {
     email: string;
     verification_method?: OtpChannel;
