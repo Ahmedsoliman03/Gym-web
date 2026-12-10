@@ -94,6 +94,8 @@
     "goToHome": "Go to Home",
     "verifyEmail": "Verify Email",
     "otpSent": "We've sent a 6-digit code to your email.",
+    "otpSentEmail": "We've sent a 6-digit code to your email.",
+    "otpSentWhatsapp": "We've sent a 6-digit code to your WhatsApp.",
     "verifyAndComplete": "Verify & Complete",
     "returnToLogin": "Return to Login",
     "requestAccessSuccessTitle": "Request Received",

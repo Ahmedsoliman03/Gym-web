@@ -164,7 +164,11 @@ export default function OtpForm() {
 
         try {
             await resendOtp({ email, verification_method: type });
-            toast.success(t('Auth.otpSent'));
+            toast.success(
+                type === 'whatsapp'
+                    ? t('Auth.otpSentWhatsapp')
+                    : t('Auth.otpSentEmail'),
+            );
             localStorage.setItem(OTP_TIMER_KEY, String(Date.now() + OTP_TIMER_MS));
             setTimeLeft(OTP_TIMER_SECONDS);
             setIsExpired(false);
