@@ -159,7 +159,11 @@ export default function RegisterForm() {
                         localStorage.setItem(OTP_EMAIL_KEY, values.email);
                         localStorage.setItem(OTP_PHONE_KEY, values.phone);
                         clearFormDraft('draft:register');
-                        toast.success(t('Auth.otpSent'));
+                        toast.success(
+                            DEFAULT_OTP_CHANNEL === 'whatsapp'
+                                ? t('Auth.otpSentWhatsapp')
+                                : t('Auth.otpSentEmail'),
+                        );
                         router.push('/verify-otp');
                     } catch (error) {
                         toastApiError(error, t('Validation.error'));
