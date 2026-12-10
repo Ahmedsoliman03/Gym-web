@@ -114,6 +114,19 @@ export interface ResendOtpRequest {
     email: string;
     verification_method: OtpChannel;
 }
+export interface UpdateOtpContactRequest {
+    currentEmail: string;
+    newEmail?: string;
+    newPhone?: string;
+    verification_method: OtpChannel;
+}
+
+export interface UpdateOtpContactResponse {
+    message: string;
+    email: string;
+    phone: string;
+    verification_method: OtpChannel;
+}
 export interface UseResendCooldownOptions {
     /** localStorage key under which the absolute expiry timestamp is stored. */
     storageKey: string;

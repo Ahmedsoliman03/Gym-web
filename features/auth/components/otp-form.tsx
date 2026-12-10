@@ -19,7 +19,7 @@ import {
 } from '../types';
 import type { OtpChannel } from '../types';
 import { useRouter, Link } from '@/i18n/routing';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Pencil } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { toastApiError } from '@/utils/toast-api-error';
 import { formatCountdown } from '@/utils/format';
@@ -63,7 +63,7 @@ export default function OtpForm() {
     const urlEmail = searchParams.get('email') || '';
     const urlCode = (searchParams.get('code') || '').replace(/\D/g, '').slice(0, 6);
 
-    const { verifyOTP, resendOtp } = useAuthUser();
+    const { verifyOTP, resendOtp, updateOtpContact } = useAuthUser();
     const validationSchema = getOtpSchema(t);
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -76,6 +76,9 @@ export default function OtpForm() {
     const [isExpired, setIsExpired] = useState(false);
     const [isResending, setIsResending] = useState(false);
     const [isSwitching, setIsSwitching] = useState(false);
+    const [isEditingContact, setIsEditingContact] = useState(false);
+    const [editValue, setEditValue] = useState('');
+    const [isSavingContact, setIsSavingContact] = useState(false);
     const [otpType, setOtpType] = useState<OtpChannel>(DEFAULT_OTP_CHANNEL);
 
     // Persisted 15s channel-switch cooldown; survives reloads/locale switches.
@@ -199,9 +202,48 @@ export default function OtpForm() {
 
             setOtpType(next);
             localStorage.setItem(OTP_CHANNEL_KEY, next);
+            setIsEditingContact(false);
             startSwitchCooldown();
         } finally {
             setIsSwitching(false);
+        }
+    };
+
+    const handleStartEditContact = () => {
+        setEditValue(otpType === 'whatsapp' ? phone : email);
+        setIsEditingContact(true);
+    };
+
+    const handleSaveContact = async () => {
+        const trimmed = editValue.trim();
+        if (!trimmed || !email) {
+            toast.error(t('Validation.error'));
+            return;
+        }
+        setIsSavingContact(true);
+        try {
+            const payload =
+                otpType === 'whatsapp'
+                    ? { currentEmail: email, newPhone: trimmed, verification_method: otpType }
+                    : { currentEmail: email, newEmail: trimmed, verification_method: otpType };
+            const res = await updateOtpContact(payload);
+            setEmail(res.email);
+            setPhone(res.phone);
+            localStorage.setItem(OTP_EMAIL_KEY, res.email);
+            localStorage.setItem(OTP_PHONE_KEY, res.phone);
+            localStorage.setItem(OTP_TIMER_KEY, String(Date.now() + OTP_TIMER_MS));
+            setTimeLeft(OTP_TIMER_SECONDS);
+            setIsExpired(false);
+            setIsEditingContact(false);
+            toast.success(
+                otpType === 'whatsapp'
+                    ? t('Auth.otpSentWhatsapp')
+                    : t('Auth.otpSentEmail'),
+            );
+        } catch (error) {
+            toastApiError(error, t('Validation.error'));
+        } finally {
+            setIsSavingContact(false);
         }
     };
 
@@ -272,22 +314,69 @@ export default function OtpForm() {
                         <LiveValidate />
 
                         {/* Statement of where the code is (being) sent — flips
-                            when the delivery channel is changed. */}
-                        <p className={styles.channelHint}>
-                            {otpType === 'whatsapp'
-                                ? t('Auth.channelHintWhatsapp')
-                                : t('Auth.channelHintEmail')}
-                            {otpType === 'whatsapp' && phone && (
-                                <span dir="ltr" className="mt-1 block font-bold text-white">
-                                    {phone}
-                                </span>
+                            when the delivery channel is changed, with inline edit. */}
+                        <div className={styles.channelHint}>
+                            <p>
+                                {otpType === 'whatsapp'
+                                    ? t('Auth.channelHintWhatsapp')
+                                    : t('Auth.channelHintEmail')}
+                            </p>
+                            {isEditingContact ? (
+                                <div className="mt-2.5 space-y-2">
+                                    <input
+                                        type={otpType === 'whatsapp' ? 'tel' : 'email'}
+                                        dir="ltr"
+                                        value={editValue}
+                                        onChange={(e) => setEditValue(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                                e.preventDefault();
+                                                void handleSaveContact();
+                                            }
+                                        }}
+                                        placeholder={otpType === 'whatsapp' ? '+2010...' : 'name@example.com'}
+                                        className="w-full bg-[#111827] border border-white/15 rounded-lg px-3 py-2 text-sm text-white text-center outline-none focus:ring-2 focus:ring-primary/30"
+                                        disabled={isSavingContact}
+                                    />
+                                    <div className="flex items-center justify-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={handleSaveContact}
+                                            disabled={isSavingContact}
+                                            className="px-3 py-1.5 rounded-lg bg-primary text-black text-xs font-bold hover:opacity-90 disabled:opacity-50 cursor-pointer flex items-center gap-1"
+                                        >
+                                            {isSavingContact ? (
+                                                <SpinnerIos20Regular className="animate-spin" />
+                                            ) : (
+                                                t('Auth.saveAndResend')
+                                            )}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setIsEditingContact(false)}
+                                            disabled={isSavingContact}
+                                            className="px-3 py-1.5 rounded-lg bg-white/5 text-foreground/70 text-xs font-bold hover:bg-white/10 disabled:opacity-50 cursor-pointer"
+                                        >
+                                            {t('Auth.cancelEdit')}
+                                        </button>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="mt-1.5 flex items-center justify-center gap-2 flex-wrap">
+                                    <span dir="ltr" className="font-bold text-white">
+                                        {otpType === 'whatsapp' ? phone : email}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={handleStartEditContact}
+                                        className="inline-flex items-center gap-1 text-[11px] font-bold text-primary hover:underline cursor-pointer"
+                                    >
+                                        <Pencil className="w-3 h-3" />
+                                        <span>{otpType === 'whatsapp' ? t('Auth.editPhone') : t('Auth.editEmail')}</span>
+                                    </button>
+                                </div>
                             )}
-                            {otpType === 'email' && email && (
-                                <span dir="ltr" className="mt-1 block font-bold text-white">
-                                    {email}
-                                </span>
-                            )}
-                        </p>
+                        </div>
 
                         <div className={styles.otpWrapper}>
                             {otp.map((digit, index) => (
