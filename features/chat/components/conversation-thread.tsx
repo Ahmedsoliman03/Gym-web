@@ -70,7 +70,7 @@ export const ConversationThread = ({
     const markRead = useMarkConversationReadMutation();
     const deleteMessage = useDeleteChatMessageMutation();
     const updateMessage = useUpdateChatMessageMutation();
-    const { clearUnread, setActiveConversation, typingByConversation, presenceByUser } =
+    const { clearUnread, setActiveConversation, typingByConversation, presenceByUser, watchPresence } =
         useChatSocket();
     const bottomRef = useRef<HTMLDivElement>(null);
     // Ticks every 30s so the edit/delete window expires and the day labels
@@ -107,6 +107,11 @@ export const ConversationThread = ({
         setActiveConversation(conversationId);
         return () => setActiveConversation(null);
     }, [conversationId, setActiveConversation]);
+
+    useEffect(() => {
+        if (!other?.id) return;
+        watchPresence([other.id]);
+    }, [other?.id, watchPresence]);
 
     useEffect(() => {
         const id = setInterval(() => setNow(Date.now()), 30_000);
