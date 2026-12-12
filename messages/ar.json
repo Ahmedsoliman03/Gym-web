@@ -646,7 +646,7 @@
     "Plans": "باقات الاشتراك",
     "getStarted": "ابدأ الآن",
     "getStartedCount": "{count, plural, =0 {لا توجد ضغطات بدء بعد} one {شخص واحد ضغط ابدأ الآن} two {شخصان ضغطا ابدأ الآن} few {# أشخاص ضغطوا ابدأ الآن} many {# شخصاً ضغطوا ابدأ الآن} other {# شخص ضغطوا ابدأ الآن}}",
-    "planInterestMessage": "أهلاً، أريد الاشتراك في باقة {plan}. المدة: {duration}. السعر: {price}.",
+    "planInterestMessage": "أهلاً، أريد الاشتراك في الباقة التالية:\n• الباقة: ⁨{plan}⁩\n• المدة: ⁨{duration}⁩\n• السعر: ⁨{price}⁩",
     "planInterestError": "تعذّر بدء محادثة هذه الباقة. حاول مرة أخرى.",
     "peakState": "أقصى أداء",
     "gym": "جيم",
