@@ -663,7 +663,7 @@
     "Plans": "Membership Plans",
     "getStarted": "Get Started",
     "getStartedCount": "{count, plural, =0 {No Get Started clicks yet} one {1 person clicked Get Started} other {# people clicked Get Started}}",
-    "planInterestMessage": "Hi, I want to subscribe to the {plan} plan. Duration: {duration}. Price: {price}.",
+    "planInterestMessage": "Hi, I'd like to subscribe to this plan:\n• Plan: {plan}\n• Duration: {duration}\n• Price: {price}",
     "planInterestError": "Couldn't start this plan conversation. Please try again.",
     "peakState": "Peak State",
     "gym": "Gym",
