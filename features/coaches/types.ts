@@ -15,7 +15,10 @@ export interface Coach {
     city?: string;
     area?: string;
     isCurrentUser?: boolean;
+    isCertified?: boolean;
 }
+
+export type CertificationFilter = 'all' | 'certified' | 'uncertified';
 
 export interface CoachCertification {
     id?: string;
@@ -51,6 +54,8 @@ export interface CoachesFilterProps {
     setSelectedSpecialty: (val: string) => void;
     experience: string;
     setExperience: (val: string) => void;
+    certificationFilter: CertificationFilter;
+    setCertificationFilter: (val: CertificationFilter) => void;
     city: string;
     setCity: (val: string) => void;
     area: string;

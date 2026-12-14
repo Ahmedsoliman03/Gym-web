@@ -1,6 +1,6 @@
 'use client';
 
-import { MapPin, User } from 'lucide-react';
+import { BadgeCheck, MapPin, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SPECIALIZATIONS } from '@/constants/specializations';
 import { Link } from '@/i18n/routing';
@@ -57,6 +57,26 @@ export function CoachCard({ coach, index }: { coach: Coach, index: number }) {
         <span className={styles.experience}>
           {t('yearsExp', { years: coach.experienceYears })}
         </span>
+        {coach.isCertified && (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              marginTop: '6px',
+              padding: '2px 8px',
+              borderRadius: '9999px',
+              fontSize: '0.72rem',
+              fontWeight: 600,
+              color: 'var(--primary)',
+              backgroundColor: 'rgba(1, 200, 74, 0.12)',
+              border: '1px solid rgba(1, 200, 74, 0.3)',
+            }}
+          >
+            <BadgeCheck size={12} />
+            {t('certifiedBadge')}
+          </span>
+        )}
         {(coach.city || coach.area) && (
           <span className={styles.location}>
             <MapPin size={11} />
