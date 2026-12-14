@@ -10,6 +10,7 @@ const styles = {
   card: "group bg-surface rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-500 border border-white/5 shadow-xl block hover:border-primary/30 hover:shadow-primary/10 flex flex-col",
   banner: "relative h-28 bg-gradient-to-br from-primary/30 via-primary/10 to-background overflow-hidden",
   bannerPattern: "absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:14px_14px]",
+  certifiedBadge: "absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide text-primary bg-primary/15 border border-primary/30 backdrop-blur-sm",
   avatarWrap: "absolute left-1/2 -translate-x-1/2 -bottom-12 z-10",
   avatarRing: "relative w-24 h-24 rounded-full p-[3px] bg-gradient-to-br from-primary via-primary/70 to-primary/30 shadow-lg shadow-primary/20",
   avatarInner: "w-full h-full rounded-full overflow-hidden bg-surface flex items-center justify-center",
@@ -34,6 +35,12 @@ export function CoachCard({ coach, index }: { coach: Coach, index: number }) {
     >
       <div className={styles.banner}>
         <div className={styles.bannerPattern} />
+        {coach.isCertified && (
+          <span className={styles.certifiedBadge}>
+            <BadgeCheck size={14} />
+            {t('certifiedBadge')}
+          </span>
+        )}
         <div className={styles.avatarWrap}>
           <div className={styles.avatarRing}>
             <div className={styles.avatarInner}>
@@ -57,26 +64,6 @@ export function CoachCard({ coach, index }: { coach: Coach, index: number }) {
         <span className={styles.experience}>
           {t('yearsExp', { years: coach.experienceYears })}
         </span>
-        {coach.isCertified && (
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              marginTop: '6px',
-              padding: '2px 8px',
-              borderRadius: '9999px',
-              fontSize: '0.72rem',
-              fontWeight: 600,
-              color: 'var(--primary)',
-              backgroundColor: 'rgba(1, 200, 74, 0.12)',
-              border: '1px solid rgba(1, 200, 74, 0.3)',
-            }}
-          >
-            <BadgeCheck size={12} />
-            {t('certifiedBadge')}
-          </span>
-        )}
         {(coach.city || coach.area) && (
           <span className={styles.location}>
             <MapPin size={11} />
