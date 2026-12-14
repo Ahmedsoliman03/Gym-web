@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Mail, MessageSquare, Settings, Loader2, Tag, UserX, Share2 } from "lucide-react";
+import { Mail, Settings, Tag, Share2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { triggerChatOpen } from "@/features/chat/hooks/use-chat";
@@ -14,11 +14,12 @@ import { StoryAvatarBadge } from "@/features/stories/components/story-avatar-bad
 import { SPECIALIZATIONS } from "@/constants/specializations";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { SharePostModal } from "@/components/shared/share-post-modal";
+import { ProfileVisitorActions } from "./profile-visitor-actions";
 import type { CoachProfileHeaderProps } from "../types";
 
 const styles = {
   // ... existing styles ...
-  container: "relative w-full rounded-3xl bg-surface p-8 overflow-hidden border border-white/5",
+  container: "relative w-full rounded-3xl bg-surface p-8 border border-white/5",
   contentWrapper: "flex flex-col md:flex-row items-center  gap-8",
   avatarWrapper: "relative",
   avatarBorder: "w-40 h-40 rounded-full border-4 border-primary p-1 overflow-hidden",
@@ -229,46 +230,25 @@ export const CoachProfileHeader = ({
         {/* Actions */}
 
         <div className={styles.actionsWrapper}>
-          {!isOwner ?
-            <>
-              <button
-                className={styles.whatsappBtn}
-                onClick={() => setShareOpen(true)}
-              >
-                <Share2 size={18} />
-                {t('shareProfile')}
-              </button>
-              <button
-                className={styles.primaryBtn}
-                onClick={handleStartChat}
-                disabled={startChat.isPending || !coachUserId}
-              >
-                {startChat.isPending ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <MessageSquare size={18} />
-                )}
-                {t('chat')}
-              </button>
-              <button
-                className={styles.dangerBtn}
-                onClick={() => setBlockOpen(true)}
-                disabled={blockUser.isPending || !coachUserId}
-              >
-                {blockUser.isPending ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <UserX size={18} />
-                )}
-                {t('block')}
-              </button>
-            </>
-            :
+          {!isOwner ? (
+            <ProfileVisitorActions
+              onChat={handleStartChat}
+              chatDisabled={!coachUserId}
+              chatPending={startChat.isPending}
+              chatLabel={t('chat')}
+              onShare={() => setShareOpen(true)}
+              shareLabel={t('shareProfile')}
+              onBlock={() => setBlockOpen(true)}
+              blockDisabled={!coachUserId}
+              blockPending={blockUser.isPending}
+              blockLabel={t('block')}
+            />
+          ) : (
             <Link href="/profile/edit" className={styles.secondaryBtn}>
               <Settings size={18} />
               {t('editProfile')}
             </Link>
-          }
+          )}
           {isOwner && (
             <button
               className={styles.whatsappBtn}

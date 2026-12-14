@@ -1,7 +1,7 @@
 "use client";
 
 import type { GymProfileViewModel, ProfilePlan } from "../types";
-import { MapPin, Users, MessageSquare, Settings, Mail, Loader2, UserX, Share2 } from "lucide-react";
+import { MapPin, Users, Settings, Mail, Share2 } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
@@ -25,6 +25,7 @@ import type { PresenceStatus } from "@/features/chat/types";
 import { SocialMediaLinks } from "./social-media-links";
 import { sectionDomId } from "../checklist-sections";
 import { useTextTranslation } from "@/hooks/use-text-translation";
+import { ProfileVisitorActions } from "./profile-visitor-actions";
 
 const styles = {
   container: "space-y-8",
@@ -249,39 +250,18 @@ export const GymProfileView = ({
               has no one to chat with on their own page. Mirrors the coach
               profile header, which already hides chat for the owner. */}
           {!isOwner && (
-            <>
-              <button
-                className={styles.whatsappBtn}
-                onClick={() => setShareOpen(true)}
-              >
-                <Share2 size={18} />
-                {t('shareProfile')}
-              </button>
-              <button
-                className={styles.primaryBtn}
-                onClick={handleStartChat}
-                disabled={startChat.isPending || !data.userId}
-              >
-                {startChat.isPending ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <MessageSquare size={18} />
-                )}
-                {t('chat')}
-              </button>
-              <button
-                className={styles.dangerBtn}
-                onClick={() => setBlockOpen(true)}
-                disabled={blockUser.isPending || !data.userId}
-              >
-                {blockUser.isPending ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <UserX size={18} />
-                )}
-                {t('block')}
-              </button>
-            </>
+            <ProfileVisitorActions
+              onChat={handleStartChat}
+              chatDisabled={!data.userId}
+              chatPending={startChat.isPending}
+              chatLabel={t('chat')}
+              onShare={() => setShareOpen(true)}
+              shareLabel={t('shareProfile')}
+              onBlock={() => setBlockOpen(true)}
+              blockDisabled={!data.userId}
+              blockPending={blockUser.isPending}
+              blockLabel={t('block')}
+            />
           )}
           {isOwner && (
             <>
