@@ -321,6 +321,9 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                 <div className={styles.fieldWrapper}>
                     <label className={styles.label}>
                         {t('Auth.certificateUpload')}
+                        <span className="ms-1.5 text-[10px] font-normal lowercase text-foreground/40">
+                            ({t('Common.optional')})
+                        </span>
                     </label>
                     <div
                         onClick={() => certificationsRef.current?.click()}

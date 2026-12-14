@@ -92,11 +92,7 @@ export const getRequestAccessSchema = (t: Translator) => Yup.object().shape({
             then: (schema) => schema.required(t('Validation.required', { field: t('Auth.numberOfClients') })),
             otherwise: (schema) => schema.optional(),
         }),
-    certifications: Yup.array().of(Yup.mixed()).when('type', {
-        is: 'coach',
-        then: (schema) => schema.min(1, t('Validation.required', { field: t('Auth.certificateUpload') })).required(t('Validation.required', { field: t('Auth.certificateUpload') })),
-        otherwise: (schema) => schema.optional(),
-    }),
+    certifications: Yup.array().of(Yup.mixed()).optional(),
     profile_image: Yup.mixed().when('type', {
         is: 'coach',
         then: (schema) => schema.required(t('Validation.required', { field: t('Profile.profilePhoto') || 'Profile Photo' })),
