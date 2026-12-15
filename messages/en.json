@@ -1640,6 +1640,8 @@
   },
   "Calculator": {
     "title": "Fitness Calculator",
+    "headerTitle": "Fitness",
+    "highlight": "Calculator",
     "desc": "Calculate your Body Mass Index (BMI), Basal Metabolic Rate (BMR), and Total Daily Energy Expenditure (TDEE) to align your nutrition goals.",
     "weight": "Weight (kg)",
     "height": "Height (cm)",

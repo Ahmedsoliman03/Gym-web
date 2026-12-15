@@ -40,9 +40,10 @@ export default function ExercisesPage() {
   return (
     <div className={styles.container}>
       <PageHeader
-        title={activeTab === "explorer" ? t("title") : tCalc("title")}
-        highlight={activeTab === "explorer" ? t("highlight") : ""}
+        title={activeTab === "explorer" ? t("title") : tCalc("headerTitle")}
+        highlight={activeTab === "explorer" ? t("highlight") : tCalc("highlight")}
         description={activeTab === "explorer" ? t("description") : tCalc("desc")}
+        titleClassName="!text-[2.15rem] sm:!text-[2.75rem] md:!text-[3.5rem] lg:!text-[4.75rem] xl:!text-[5.25rem] sm:whitespace-nowrap"
       />
 
       {/* Tabs */}
