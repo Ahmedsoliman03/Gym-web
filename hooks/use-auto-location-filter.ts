@@ -67,7 +67,7 @@ export function useAutoLocationFilter(
     const [area, setArea] = useState('');
     const isRestoredRef = useRef(false);
 
-    const { detect, status } = useLocationDetect(
+    const { detect, status, error } = useLocationDetect(
         useCallback(
             (result) => {
                 // Map governorate/county (e.g. Giza, Cairo) to the City input.
@@ -94,13 +94,18 @@ export function useAutoLocationFilter(
                     detectedArea = result.area;
                 }
 
+                setCity(detectedCity);
                 if (detectedCity) {
-                    setCity(detectedCity);
                     safeSessionStorage.setItem(STORAGE_KEYS.city, detectedCity);
+                } else {
+                    safeSessionStorage.removeItem(STORAGE_KEYS.city);
                 }
+
+                setArea(detectedArea);
                 if (detectedArea) {
-                    setArea(detectedArea);
                     safeSessionStorage.setItem(STORAGE_KEYS.area, detectedArea);
+                } else {
+                    safeSessionStorage.removeItem(STORAGE_KEYS.area);
                 }
 
                 safeSessionStorage.setItem(STORAGE_KEYS.detected, 'true');
@@ -109,6 +114,12 @@ export function useAutoLocationFilter(
             [successMessage],
         ),
     );
+
+    useEffect(() => {
+        if (status === 'error' && error) {
+            toast.error(error);
+        }
+    }, [status, error]);
 
     useEffect(() => {
         if (!isRestoredRef.current) return;
