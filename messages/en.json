@@ -1134,6 +1134,7 @@
   },
   "Common": {
     "clear": "Clear",
+    "optional": "Optional",
     "scrollToTop": "Scroll to top"
   },
   "Stories": {
