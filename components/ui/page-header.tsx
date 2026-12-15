@@ -17,6 +17,7 @@ interface PageHeaderProps {
   statsCount?: string;
   statsLabel?: string;
   showDivider?: boolean;
+  titleClassName?: string;
 }
 
 export function PageHeader({
@@ -25,11 +26,12 @@ export function PageHeader({
   description,
   statsCount,
   statsLabel,
-  showDivider
+  showDivider,
+  titleClassName
 }: PageHeaderProps) {
   return (
     <header className={styles.container}>
-      <h1 className={styles.title}>
+      <h1 className={titleClassName ? `${styles.title} ${titleClassName}` : styles.title}>
         {title} {highlight && <span className={styles.highlight}>{highlight}</span>}
       </h1>
 
