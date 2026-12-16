@@ -17,6 +17,7 @@ import { useFileDrop } from '@/hooks/use-file-drop';
 import { LiveValidate } from '@/components/shared/live-validate';
 import { FormPersist } from '@/components/shared/form-persist';
 import { CoachFormInnerProps } from '../types';
+import { ActivationChannelSelector } from './activation-channel-selector';
 import { useR2Upload } from '@/hooks/use-r2-upload';
 import toast from 'react-hot-toast';
 
@@ -413,6 +414,11 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                 />
                 <ErrorMessage name="desc" component="div" className={styles.error} />
             </div>
+
+            <ActivationChannelSelector
+                value={values.verification_method}
+                onChange={(channel) => setFieldValue('verification_method', channel)}
+            />
 
             <div className={styles.submitWrapper}>
                 <button
