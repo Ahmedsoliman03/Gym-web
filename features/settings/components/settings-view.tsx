@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Bell, Lock, MessageSquare, UserX } from 'lucide-react';
+import { Bell, Lock, MessageSquare, Trash2, UserX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { SettingsAccordion } from './settings-accordion';
@@ -10,6 +10,7 @@ import { ChangePasswordSection } from './change-password-section';
 import { ChatSettingsSection } from './chat-settings-section';
 import { NotificationsSection } from './notifications-section';
 import { BlockedUsersSection } from './blocked-users-section';
+import { DeleteAccountSection } from './delete-account-section';
 import { useSettingsSections } from '../services/settings.service';
 
 const styles = {
@@ -20,9 +21,9 @@ const styles = {
     accordionGroup: 'flex flex-col gap-4',
 };
 
-type Panel = 'password' | 'chat' | 'notifications' | 'blocked' | null;
+type Panel = 'password' | 'chat' | 'notifications' | 'blocked' | 'deleteAccount' | null;
 
-const PANELS = ['password', 'chat', 'notifications', 'blocked'] as const;
+const PANELS = ['password', 'chat', 'notifications', 'blocked', 'deleteAccount'] as const;
 
 export function SettingsView() {
     const t = useTranslations('Settings');
@@ -87,6 +88,18 @@ export function SettingsView() {
                             onToggle={() => toggle('blocked')}
                         >
                             <BlockedUsersSection />
+                        </SettingsAccordion>
+                    )}
+
+                    {canSee('deleteAccount') && (
+                        <SettingsAccordion
+                            icon={<Trash2 size={18} className="text-red-400" />}
+                            title={t('deleteAccountTitle')}
+                            subtitle={t('deleteAccountSubtitle')}
+                            open={open === 'deleteAccount'}
+                            onToggle={() => toggle('deleteAccount')}
+                        >
+                            <DeleteAccountSection />
                         </SettingsAccordion>
                     )}
                 </div>
