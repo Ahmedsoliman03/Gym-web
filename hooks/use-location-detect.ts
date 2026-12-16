@@ -79,7 +79,7 @@ export function useLocationDetect(
         let data: LocationResult | null = null;
         try {
           const res = await fetch(`/api/location?${params}`, {
-            signal: AbortSignal.timeout(8_000),
+            signal: AbortSignal.timeout(4_500),
           });
           if (res.ok) {
             data = await res.json();
@@ -124,7 +124,7 @@ export function useLocationDetect(
     navigator.geolocation.getCurrentPosition(
       handlePosition,
       (geoError) => handleGeoError(geoError, true),
-      { enableHighAccuracy: false, timeout: 15_000, maximumAge: 120_000 },
+      { enableHighAccuracy: false, timeout: 8_000, maximumAge: 300_000 },
     );
   }, [locale, onSuccess]);
 
