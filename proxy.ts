@@ -22,11 +22,37 @@ export default function proxy(request: NextRequest) {
         return NextResponse.next();
     }
 
-    // 2. Check for token in cookies (checking both 'access_token', 'refresh_token', and legacy 'token')
+    // Helper to decode JWT payload safely in Next.js Edge runtime
+    function decodeJwt(jwtToken: string) {
+        try {
+            const parts = jwtToken.split('.');
+            if (parts.length !== 3) return null;
+            const base64Url = parts[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            // Decode base64 using atob and escape unicode characters
+            const jsonPayload = decodeURIComponent(
+                atob(base64)
+                    .split('')
+                    .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                    .join('')
+            );
+            const parsed = JSON.parse(jsonPayload);
+            if (typeof parsed?.exp === 'number' && parsed.exp * 1000 <= Date.now()) {
+                return null;
+            }
+            return parsed;
+        } catch {
+            return null;
+        }
+    }
+
+    // 2. Check for valid (unexpired) token in cookies ('access_token', 'refresh_token', legacy 'token')
     const accessToken = request.cookies.get('access_token')?.value || request.cookies.get('token')?.value;
     const refreshToken = request.cookies.get('refresh_token')?.value;
-    const token = accessToken || refreshToken;
-    const hasSession = Boolean(token);
+    const validAccessPayload = accessToken ? decodeJwt(accessToken) : null;
+    const validRefreshPayload = refreshToken ? decodeJwt(refreshToken) : null;
+    const hasStaleCookies = Boolean(accessToken || refreshToken) && !validAccessPayload && !validRefreshPayload;
+    const hasSession = Boolean(validAccessPayload || validRefreshPayload);
 
     // 3. Extract path without locale prefix (e.g. /en/login -> /login)
     const pathnameWithoutLocale = pathWithoutBase.replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
@@ -54,30 +80,6 @@ export default function proxy(request: NextRequest) {
     // Get current locale or default to 'en'
     const localeMatch = pathWithoutBase.match(/^\/(en|ar)/);
     const locale = localeMatch ? localeMatch[1] : 'en';
-
-    // Helper to decode JWT payload safely in Next.js Edge runtime
-    function decodeJwt(jwtToken: string) {
-        try {
-            const parts = jwtToken.split('.');
-            if (parts.length !== 3) return null;
-            const base64Url = parts[1];
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            // Decode base64 using atob and escape unicode characters
-            const jsonPayload = decodeURIComponent(
-                atob(base64)
-                    .split('')
-                    .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-                    .join('')
-            );
-            const parsed = JSON.parse(jsonPayload);
-            if (typeof parsed?.exp === 'number' && parsed.exp * 1000 <= Date.now()) {
-                return null;
-            }
-            return parsed;
-        } catch {
-            return null;
-        }
-    }
 
     const stripLocale = (path: string) =>
         path
@@ -172,7 +174,14 @@ export default function proxy(request: NextRequest) {
         return NextResponse.rewrite(new URL(`/platform/${botLocale}`, request.url));
     }
 
-    return intlMiddleware(request);
+    const response = intlMiddleware(request);
+    if (hasStaleCookies) {
+        response.cookies.delete('access_token');
+        response.cookies.delete('refresh_token');
+        response.cookies.delete('token');
+        response.cookies.delete('user_type');
+    }
+    return response;
 }
 
 export const config = {

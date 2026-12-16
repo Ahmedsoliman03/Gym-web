@@ -283,6 +283,7 @@ export function MobileMenu({
             <div className="mt-8 pt-8 border-t border-white/5">
               <Link
                 href="/login"
+                prefetch={false}
                 onClick={onClose}
                 className="flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-primary text-primary-foreground font-black uppercase text-sm hover:brightness-110 transition-all"
               >
