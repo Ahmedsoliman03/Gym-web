@@ -189,6 +189,7 @@ export interface GymFormInnerProps {
         memberCount: string;
         phone: string;
         email: string;
+        verification_method: OtpChannel;
         gymLicense: File | null;
         gymPhoto: File | null;
     };
@@ -217,6 +218,7 @@ export interface CoachFormInnerProps {
         lastName: string;
         email: string;
         phone: string;
+        verification_method: OtpChannel;
         city: string;
         area: string;
         specialization: string[];
