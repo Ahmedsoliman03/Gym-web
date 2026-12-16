@@ -116,8 +116,12 @@ export default function proxy(request: NextRequest) {
         return NextResponse.redirect(loginUrl);
     }
 
+    const isReauthLogin =
+        pathnameWithoutLocale === '/login' &&
+        request.nextUrl.searchParams.get('reauth') === '1';
+
     // 6. If there IS a session and user tries to access auth pages, redirect to the home page
-    if (hasSession && isAuthPath) {
+    if (hasSession && isAuthPath && !isReauthLogin) {
         const nextPath = normalizeNextPath(request.nextUrl.searchParams.get('next'));
         if (nextPath) {
             return NextResponse.redirect(new URL(nextPath, request.nextUrl.origin));
@@ -176,7 +180,7 @@ export default function proxy(request: NextRequest) {
     }
 
     const response = intlMiddleware(request);
-    if (hasStaleCookies) {
+    if (hasStaleCookies || isReauthLogin) {
         response.cookies.delete('access_token');
         response.cookies.delete('refresh_token');
         response.cookies.delete('token');

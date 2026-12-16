@@ -81,7 +81,7 @@ export const Navbar = () => {
 
             {!isAuthPage && !isLoggedIn && (
               <Link
-                href="/login"
+                href="/login?reauth=1"
                 prefetch={false}
                 className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-black uppercase text-[11px] sm:text-xs hover:brightness-110 transition-all"
               >
