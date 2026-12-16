@@ -83,7 +83,12 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
         if (result.city) setFieldValue('city', result.city);
         if (result.area) setFieldValue('area', result.area);
         const streetParts = [result.building, result.road].filter(Boolean);
-        if (streetParts.length > 0) setFieldValue('gymAddress', streetParts.join(' '));
+        const detailedAddress =
+            streetParts.length > 0
+                ? streetParts.join(' ')
+                : result.display_name ||
+                  [result.area, result.city].filter(Boolean).join(', ');
+        if (detailedAddress) setFieldValue('gymAddress', detailedAddress);
     }, [setFieldValue]);
 
     const { status: locStatus, error: locError, detect } = useLocationDetect(handleLocationSuccess);

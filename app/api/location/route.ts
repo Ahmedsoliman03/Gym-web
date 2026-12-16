@@ -44,6 +44,7 @@ async function fetchNominatim(
   url.searchParams.set('lon', lon);
   url.searchParams.set('format', 'json');
   url.searchParams.set('addressdetails', '1');
+  url.searchParams.set('zoom', '18');
   url.searchParams.set('accept-language', lang);
 
   const res = await fetch(url.toString(), {
@@ -51,7 +52,7 @@ async function fetchNominatim(
       'User-Agent': 'GymSpot/1.0 (https://gymspot.fit)',
       Accept: 'application/json',
     },
-    signal: AbortSignal.timeout(4_500),
+    signal: AbortSignal.timeout(2_500),
   });
   if (!res.ok) return null;
 
@@ -61,7 +62,15 @@ async function fetchNominatim(
     governorate: addr.county ?? addr.state_district ?? addr.state ?? '',
     city: addr.city ?? addr.town ?? addr.village ?? '',
     area: addr.suburb ?? addr.neighbourhood ?? addr.quarter ?? '',
-    road: addr.road ?? addr.pedestrian ?? '',
+    road:
+      addr.road ??
+      addr.pedestrian ??
+      addr.residential ??
+      addr.street ??
+      addr.path ??
+      addr.footway ??
+      addr.amenity ??
+      '',
     building: addr.house_number ?? '',
     postcode: addr.postcode ?? '',
     country: addr.country ?? '',
@@ -83,7 +92,7 @@ async function fetchBigDataCloud(
   const res = await fetch(url.toString(), {
     redirect: 'follow',
     headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(4_500),
+    signal: AbortSignal.timeout(2_500),
   });
   if (!res.ok) return null;
 
@@ -171,7 +180,7 @@ export async function GET(request: NextRequest) {
 
   const lat = String(latNum);
   const lon = String(lonNum);
-  const cacheKey = `${latNum.toFixed(3)}:${lonNum.toFixed(3)}:${lang}`;
+  const cacheKey = `${latNum.toFixed(4)}:${lonNum.toFixed(4)}:${lang}`;
 
   const cached = getCachedLocation(cacheKey);
   if (cached) {
@@ -183,22 +192,40 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  const providers = [fetchNominatim, fetchBigDataCloud, fetchPhoton];
-  for (const provider of providers) {
+  const [nomSettled, bdcSettled] = await Promise.allSettled([
+    fetchNominatim(lat, lon, lang),
+    fetchBigDataCloud(lat, lon, lang),
+  ]);
+
+  const nomResult = nomSettled.status === 'fulfilled' ? nomSettled.value : null;
+  const bdcResult = bdcSettled.status === 'fulfilled' ? bdcSettled.value : null;
+
+  let result: NormalizedLocation | null = null;
+  if (nomResult) {
+    result = {
+      ...nomResult,
+      governorate: nomResult.governorate || bdcResult?.governorate || '',
+      city: nomResult.city || bdcResult?.city || '',
+      area: nomResult.area || bdcResult?.area || '',
+    };
+  } else if (bdcResult) {
+    result = bdcResult;
+  } else {
     try {
-      const result = await provider(lat, lon, lang);
-      if (result) {
-        setCachedLocation(cacheKey, result);
-        return NextResponse.json(result, {
-          headers: {
-            'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
-            'X-Location-Cache': 'MISS',
-          },
-        });
-      }
+      result = await fetchPhoton(lat, lon, lang);
     } catch {
-      // Fall through to next provider
+      result = null;
     }
+  }
+
+  if (result) {
+    setCachedLocation(cacheKey, result);
+    return NextResponse.json(result, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        'X-Location-Cache': 'MISS',
+      },
+    });
   }
 
   return NextResponse.json(
