@@ -85,7 +85,28 @@ export default function proxy(request: NextRequest) {
         authPaths.some((authPath) => path === authPath || path.startsWith(`${authPath}/`));
 
     const normalizeNextPath = (rawNext: string | null) => {
-        if (!rawNext || !rawNext.startsWith('/') || rawNext.startsWith('//')) return null;
+        if (!rawNext) return null;
+
+        // Allow safe cross-subdomain redirects (e.g. https://coach.gymspot.fit/... or https://iron.gym.gymspot.fit/...)
+        if (/^https?:\/\//i.test(rawNext)) {
+            try {
+                const parsed = new URL(rawNext);
+                const hostname = parsed.hostname.toLowerCase();
+                const isGymspotSubdomain =
+                    hostname === 'gymspot.fit' || hostname.endsWith('.gymspot.fit');
+                const isLocalDev =
+                    process.env.NODE_ENV !== 'production' &&
+                    (hostname === 'localhost' || hostname.endsWith('.localhost'));
+                if (isGymspotSubdomain || isLocalDev) {
+                    return parsed.toString();
+                }
+            } catch {
+                return null;
+            }
+            return null;
+        }
+
+        if (!rawNext.startsWith('/') || rawNext.startsWith('//')) return null;
 
         try {
             const parsed = new URL(rawNext, request.url);
@@ -113,6 +134,9 @@ export default function proxy(request: NextRequest) {
     // 6. If there IS a session and user tries to access auth pages, redirect to the home page
     if (hasSession && isAuthPath) {
         const nextPath = normalizeNextPath(request.nextUrl.searchParams.get('next'));
+        if (nextPath && /^https?:\/\//i.test(nextPath)) {
+            return NextResponse.redirect(nextPath);
+        }
         const redirectUrl = request.nextUrl.clone();
         redirectUrl.pathname = nextPath ?? `/${locale}`;
         return NextResponse.redirect(redirectUrl);

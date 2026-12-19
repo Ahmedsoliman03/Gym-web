@@ -6,6 +6,7 @@ import { ChevronDown, LifeBuoy, LogOut, Mail, User } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_URL, SUPPORT_WHATSAPP_URL } from '@/components/shared/contact-support';
 import { styles } from './navbar.styles';
+import { SystemWorkspacesLinks } from './system-workspaces-links';
 import type { AccountEntry } from './types';
 
 interface UserMenuProps {
@@ -85,6 +86,8 @@ export function UserMenu({
             <User size={16} />
             {t('profile')}
           </Link>
+
+          <SystemWorkspacesLinks onSelect={closeMenu} />
 
           {accountLinks.map((entry) => {
             if (entry.type === 'link') {
