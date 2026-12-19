@@ -24,7 +24,7 @@ import {
     clearGoogleSignupProfile,
     readGoogleSignupProfile,
 } from './google-auth-button';
-import { normalizeAuthNextPath } from '../utils/next-path';
+import { isExternalAuthNextUrl, normalizeAuthNextPath } from '../utils/next-path';
 
 interface GoogleSignupValues {
     fullName: string;
@@ -129,7 +129,11 @@ export default function GoogleSignupCompleteForm() {
                         clearGoogleSignupProfile();
                         clearFormDraft('draft:google-signup');
                         toast.success(t('Auth.googleSignupComplete'));
-                        router.push(safeNext as never);
+                        if (isExternalAuthNextUrl(safeNext)) {
+                            window.location.assign(safeNext);
+                        } else {
+                            router.push(safeNext as never);
+                        }
                     } catch (error) {
                         toastApiError(error, t('Auth.googleFailed'));
                     }

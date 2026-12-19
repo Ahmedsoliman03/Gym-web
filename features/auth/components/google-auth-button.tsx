@@ -9,7 +9,7 @@ import { SpinnerIos20Regular } from '@fluentui/react-icons';
 import { toastApiError } from '@/utils/toast-api-error';
 import { useGoogleAuthMutation } from '../services/auth.service';
 import type { GoogleProfile } from '../types';
-import { normalizeAuthNextPath } from '../utils/next-path';
+import { isExternalAuthNextUrl, normalizeAuthNextPath } from '../utils/next-path';
 
 const GOOGLE_SCRIPT_SRC = 'https://accounts.google.com/gsi/client';
 const GOOGLE_PROFILE_STORAGE_KEY = 'gymspot.googleSignupProfile';
@@ -148,7 +148,11 @@ export function GoogleAuthButton({
             });
             if (result.status === 'authenticated') {
                 clearGoogleSignupProfile();
-                router.push(safeNext as never);
+                if (isExternalAuthNextUrl(safeNext)) {
+                    window.location.assign(safeNext);
+                } else {
+                    router.push(safeNext as never);
+                }
                 return;
             }
 

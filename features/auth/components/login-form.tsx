@@ -13,7 +13,7 @@ import { toastApiError } from '@/utils/toast-api-error';
 import { LiveValidate } from '@/components/shared/live-validate';
 import { GoogleAuthButton } from './google-auth-button';
 import { ContactSupport } from '@/components/shared/contact-support';
-import { normalizeAuthNextPath } from '../utils/next-path';
+import { isExternalAuthNextUrl, normalizeAuthNextPath } from '../utils/next-path';
 
 const styles = {
     container: "space-y-6",
@@ -139,7 +139,11 @@ export default function LoginForm() {
                         toast.success(t('Auth.loginSuccess') || 'Logged in successfully!');
 
                         const safeNext = normalizeAuthNextPath(searchParams.get('next'));
-                        router.push(safeNext as never);
+                        if (isExternalAuthNextUrl(safeNext)) {
+                            window.location.assign(safeNext);
+                        } else {
+                            router.push(safeNext as never);
+                        }
                     } catch (error) {
                         toastApiError(error, t('Auth.loginFailed'));
                     }
