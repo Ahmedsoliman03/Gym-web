@@ -93,26 +93,46 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ s
 async function handleProxy(request: Request, params: { slug: string[] }) {
     try {
 
-        const origin = request.headers.get('origin');
-        if (origin && process.env.NODE_ENV === 'production') {
-            const host = request.headers.get('host') || '';
-            let originHost = '';
-            try {
-                originHost = new URL(origin).host;
-            } catch {
-                originHost = '';
-            }
-            if (!host || originHost !== host) {
+        const method = request.method.toUpperCase();
+        if (process.env.NODE_ENV === 'production' && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+            const secFetchSite = request.headers.get('sec-fetch-site');
+            if (secFetchSite === 'cross-site') {
                 return new NextResponse("Forbidden - CSRF attempt detected", { status: 403 });
+            }
+            const host = request.headers.get('host') || '';
+            const origin = request.headers.get('origin');
+            const referer = request.headers.get('referer');
+            const sourceHeader = origin || referer;
+            if (sourceHeader) {
+                let sourceHost = '';
+                try {
+                    sourceHost = new URL(sourceHeader).host;
+                } catch {
+                    sourceHost = '';
+                }
+                if (!host || sourceHost !== host) {
+                    return new NextResponse("Forbidden - CSRF attempt detected", { status: 403 });
+                }
             }
         }
 
         const { slug } = params;
+        if (
+            !Array.isArray(slug) ||
+            slug.length === 0 ||
+            slug.some((seg) => !seg || seg === '..' || seg === '.' || seg.includes(':') || seg.includes('\\'))
+        ) {
+            return new NextResponse("Bad Request", { status: 400 });
+        }
         let path = slug.join("/");
         if (new URL(request.url).pathname.endsWith("/") && !path.endsWith("/")) {
             path += "/";
         }
-        const url = new URL(path, BACKEND_URL);
+        const backendBase = new URL(BACKEND_URL);
+        const url = new URL(path, backendBase);
+        if (url.origin !== backendBase.origin) {
+            return new NextResponse("Bad Request", { status: 400 });
+        }
 
         // Preserve search params
         const { searchParams } = new URL(request.url);
@@ -126,9 +146,10 @@ async function handleProxy(request: Request, params: { slug: string[] }) {
         // Bypass ngrok browser warning page
         headers.set('ngrok-skip-browser-warning', '798414');
 
-        const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip');
-        if (ip) {
-            headers.set('X-Forwarded-For', ip);
+        headers.delete("x-forwarded-for");
+        const realIp = request.headers.get('x-real-ip');
+        if (realIp) {
+            headers.set('X-Forwarded-For', realIp);
         }
 
         let body: BodyInit | undefined;

@@ -4,6 +4,7 @@ import { MapPin, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SpecializationDropdown } from './specialization-dropdown';
 import { ExperienceDropdown } from './experience-dropdown';
+import { CertificationDropdown } from './certification-dropdown';
 import { SPECIALIZATIONS } from '@/constants/specializations';
 import { CoachesFilterProps } from '../types';
 
@@ -31,6 +32,8 @@ export function CoachesFilter({
   setSelectedSpecialty,
   experience,
   setExperience,
+  certificationFilter,
+  setCertificationFilter,
   city,
   setCity,
   area,
@@ -83,6 +86,10 @@ export function CoachesFilter({
             onChange={setExperience}
             placeholder={t_root('Profile.experience') || 'Years of Experience'}
             onClear={() => setExperience('All')}
+          />
+          <CertificationDropdown
+            value={certificationFilter}
+            onChange={setCertificationFilter}
           />
         </div>
 
@@ -152,6 +159,7 @@ export function CoachesFilter({
               setSelectedSpecialty('All');
               setSearchQuery('');
               setExperience('All');
+              setCertificationFilter('all');
               onResetLocation?.();
             }}
           >

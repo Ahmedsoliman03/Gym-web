@@ -1,4 +1,4 @@
-const SRC = '/sounds/new-message.mp3';
+const SRC = '/platform/sounds/new-message.mp3';
 // Don't let a burst of incoming messages stack overlapping dings.
 const MIN_GAP_MS = 800;
 

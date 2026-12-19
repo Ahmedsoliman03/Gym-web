@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { UserPen, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
+import { Link, usePathname } from '@/i18n/routing';
 import { useProfileUser } from '@/features/profile/hooks/useProfileUser';
 
 // Delay before the banner slides in after the profile is known (ms).
@@ -12,24 +12,33 @@ const APPEAR_DELAY = 5000;
 export function CompleteProfileBanner() {
   const t = useTranslations('Profile');
   const locale = useLocale();
+  const pathname = usePathname();
   const { profile } = useProfileUser();
 
   const [visible, setVisible] = useState(false);
   const [animatingOut, setAnimatingOut] = useState(false);
 
+  const isOnEditProfile =
+    pathname === '/profile/edit' || Boolean(pathname?.startsWith('/profile/edit/'));
   const userType = profile?.userType;
   const editCount = profile?.profile?.editCount;
   const shouldNudge =
-    (userType === 'coach' || userType === 'gym') && editCount === 0;
+    !isOnEditProfile &&
+    (userType === 'coach' || userType === 'gym') &&
+    editCount === 0;
 
   useEffect(() => {
-    if (!shouldNudge) return;
+    if (!shouldNudge) {
+      setVisible(false);
+      setAnimatingOut(false);
+      return;
+    }
 
     const timer = setTimeout(() => setVisible(true), APPEAR_DELAY);
     return () => clearTimeout(timer);
   }, [shouldNudge]);
 
-  if (!visible) return null;
+  if (!visible || !shouldNudge) return null;
 
   const isRtl = locale === 'ar';
 

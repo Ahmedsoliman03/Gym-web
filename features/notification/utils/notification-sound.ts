@@ -1,6 +1,6 @@
 
 
-const SRC = '/sounds/notification.mp3';
+const SRC = '/platform/sounds/notification.mp3';
 // Don't let a burst of incoming notifications stack overlapping chimes.
 const MIN_GAP_MS = 800;
 

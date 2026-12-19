@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/utils/axios';
 
 
-export type SettingsSection = 'password' | 'chat' | 'notifications' | 'blocked';
+export type SettingsSection = 'password' | 'chat' | 'notifications' | 'blocked' | 'deleteAccount';
 
 interface SettingsSectionsResponse {
     sections: SettingsSection[];
@@ -18,3 +18,15 @@ export const useSettingsSections = () =>
         queryKey: ['settings', 'sections'],
         queryFn: getSettingsSections,
     });
+
+export const useDeleteAccountMutation = () => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: async () => {
+            await api.delete('/api/me');
+        },
+        onSuccess: () => {
+            queryClient.clear();
+        },
+    });
+};

@@ -46,7 +46,7 @@ export function CoachDetailView({ id }: CoachDetailViewProps) {
     userId: coach.userId,
     type: "coach",
     name: coach.fullName || "",
-    image: coach.photo || "/images/profile/marcus.png",
+    image: coach.photo || "",
     status: coach.status,
     description: coach.description || "",
     stats: [

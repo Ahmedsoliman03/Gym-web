@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { SearchX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCoaches } from '../services/coaches.service';
+import type { CertificationFilter } from '../types';
 import { useAutoLocationFilter } from '@/hooks/use-auto-location-filter';
 
 // Modular Components
@@ -38,6 +39,7 @@ export function CoachesView() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSpecialty, setSelectedSpecialty] = useState('All');
   const [experience, setExperience] = useState('All');
+  const [certificationFilter, setCertificationFilter] = useState<CertificationFilter>('all');
 
   const { city, setCity, area, setArea, detect, isDetecting, reset: resetLocation } =
     useAutoLocationFilter({
@@ -72,15 +74,22 @@ export function CoachesView() {
         !area ||
         (coach.area ? coach.area.toLowerCase().includes(area.toLowerCase()) : true);
 
+      const matchesCertification =
+        certificationFilter === 'all' ||
+        (certificationFilter === 'certified'
+          ? Boolean(coach.isCertified)
+          : !coach.isCertified);
+
       return (
         matchesSearch &&
         matchesSpecialty &&
         matchesExperience &&
         matchesCity &&
-        matchesArea
+        matchesArea &&
+        matchesCertification
       );
     });
-  }, [coaches, searchQuery, selectedSpecialty, experience, city, area]);
+  }, [coaches, searchQuery, selectedSpecialty, experience, certificationFilter, city, area]);
 
   return (
     <div className={styles.container}>
@@ -97,6 +106,8 @@ export function CoachesView() {
               setSelectedSpecialty={setSelectedSpecialty}
               experience={experience}
               setExperience={setExperience}
+              certificationFilter={certificationFilter}
+              setCertificationFilter={setCertificationFilter}
               city={city}
               setCity={setCity}
               area={area}
@@ -143,6 +154,7 @@ export function CoachesView() {
                     setSelectedSpecialty('All');
                     setSearchQuery('');
                     setExperience('All');
+                    setCertificationFilter('all');
                     resetLocation();
                   }}
                   className={styles.clearButton}

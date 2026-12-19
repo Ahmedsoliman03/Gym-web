@@ -22,11 +22,37 @@ export default function proxy(request: NextRequest) {
         return NextResponse.next();
     }
 
-    // 2. Check for token in cookies (checking both 'access_token', 'refresh_token', and legacy 'token')
+    // Helper to decode JWT payload safely in Next.js Edge runtime
+    function decodeJwt(jwtToken: string) {
+        try {
+            const parts = jwtToken.split('.');
+            if (parts.length !== 3) return null;
+            const base64Url = parts[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            // Decode base64 using atob and escape unicode characters
+            const jsonPayload = decodeURIComponent(
+                atob(base64)
+                    .split('')
+                    .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                    .join('')
+            );
+            const parsed = JSON.parse(jsonPayload);
+            if (typeof parsed?.exp === 'number' && parsed.exp * 1000 <= Date.now()) {
+                return null;
+            }
+            return parsed;
+        } catch {
+            return null;
+        }
+    }
+
+    // 2. Check for valid (unexpired) token in cookies ('access_token', 'refresh_token', legacy 'token')
     const accessToken = request.cookies.get('access_token')?.value || request.cookies.get('token')?.value;
     const refreshToken = request.cookies.get('refresh_token')?.value;
-    const token = accessToken || refreshToken;
-    const hasSession = Boolean(token);
+    const validAccessPayload = accessToken ? decodeJwt(accessToken) : null;
+    const validRefreshPayload = refreshToken ? decodeJwt(refreshToken) : null;
+    const hasStaleCookies = Boolean(accessToken || refreshToken) && !validAccessPayload && !validRefreshPayload;
+    const hasSession = Boolean(validAccessPayload || validRefreshPayload);
 
     // 3. Extract path without locale prefix (e.g. /en/login -> /login)
     const pathnameWithoutLocale = pathWithoutBase.replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
@@ -56,26 +82,6 @@ export default function proxy(request: NextRequest) {
     const localeMatch = pathWithoutBase.match(/^\/(en|ar)/);
     const locale = localeMatch ? localeMatch[1] : 'en';
 
-    // Helper to decode JWT payload safely in Next.js Edge runtime
-    function decodeJwt(jwtToken: string) {
-        try {
-            const parts = jwtToken.split('.');
-            if (parts.length !== 3) return null;
-            const base64Url = parts[1];
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            // Decode base64 using atob and escape unicode characters
-            const jsonPayload = decodeURIComponent(
-                atob(base64)
-                    .split('')
-                    .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-                    .join('')
-            );
-            return JSON.parse(jsonPayload);
-        } catch {
-            return null;
-        }
-    }
-
     const stripLocale = (path: string) =>
         path
             .replace(/^\/(platform|system)(?=\/|$)/, '')
@@ -93,11 +99,15 @@ export default function proxy(request: NextRequest) {
                 const parsed = new URL(rawNext);
                 const hostname = parsed.hostname.toLowerCase();
                 const isGymspotSubdomain =
-                    hostname === 'gymspot.fit' || hostname.endsWith('.gymspot.fit');
+                    parsed.protocol === 'https:' &&
+                    (hostname === 'gymspot.fit' || hostname.endsWith('.gymspot.fit'));
                 const isLocalDev =
                     process.env.NODE_ENV !== 'production' &&
+                    (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
                     (hostname === 'localhost' || hostname.endsWith('.localhost'));
                 if (isGymspotSubdomain || isLocalDev) {
+                    const nextPathWithoutLocale = stripLocale(parsed.pathname);
+                    if (isAuthFlowPath(nextPathWithoutLocale)) return null;
                     return parsed.toString();
                 }
             } catch {
@@ -131,26 +141,33 @@ export default function proxy(request: NextRequest) {
         return NextResponse.redirect(loginUrl);
     }
 
+    const isReauthLogin =
+        pathnameWithoutLocale === '/login' &&
+        request.nextUrl.searchParams.get('reauth') === '1';
+
     // 6. If there IS a session and user tries to access auth pages, redirect to the home page
-    if (hasSession && isAuthPath) {
+    if (hasSession && isAuthPath && !isReauthLogin) {
         const nextPath = normalizeNextPath(request.nextUrl.searchParams.get('next'));
-        if (nextPath && /^https?:\/\//i.test(nextPath)) {
-            return NextResponse.redirect(nextPath);
+        if (nextPath) {
+            return NextResponse.redirect(
+                /^https?:\/\//i.test(nextPath)
+                    ? nextPath
+                    : new URL(nextPath, request.nextUrl.origin)
+            );
         }
         const redirectUrl = request.nextUrl.clone();
-        redirectUrl.pathname = nextPath ?? `/${locale}`;
+        redirectUrl.pathname = `/${locale}`;
         return NextResponse.redirect(redirectUrl);
     }
 
     // 7. Enforce role-based access control if user is logged in
     if (hasSession && !isAuthPath) {
 
-        const jwtPayload = token ? decodeJwt(token) : null;
+        const jwtPayload = accessToken ? decodeJwt(accessToken) : null;
         const userType =
             jwtPayload?.userType ||
             jwtPayload?.user_type ||
-            jwtPayload?.role ||
-            request.cookies.get('user_type')?.value;
+            jwtPayload?.role;
 
         const isJobsPath =
             pathnameWithoutLocale === '/jobs' ||
@@ -191,7 +208,22 @@ export default function proxy(request: NextRequest) {
         return NextResponse.rewrite(new URL(`/platform/${botLocale}`, request.url));
     }
 
-    return intlMiddleware(request);
+    const response = intlMiddleware(request);
+    if (hasStaleCookies || isReauthLogin) {
+        const cookieDomain = process.env.COOKIE_DOMAIN;
+        const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+        const staleNames = ['access_token', 'refresh_token', 'token', 'user_type'];
+        for (const name of staleNames) {
+            response.cookies.delete(name);
+            if (cookieDomain) {
+                response.headers.append(
+                    'Set-Cookie',
+                    `${name}=; Max-Age=0; path=/; SameSite=Lax; Domain=${cookieDomain}${secureFlag}`
+                );
+            }
+        }
+    }
+    return response;
 }
 
 export const config = {

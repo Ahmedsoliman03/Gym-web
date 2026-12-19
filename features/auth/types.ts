@@ -115,6 +115,20 @@ export interface ResendOtpRequest {
     verification_method: OtpChannel;
 }
 
+export interface UpdateOtpContactRequest {
+    currentEmail: string;
+    newEmail?: string;
+    newPhone?: string;
+    verification_method: OtpChannel;
+}
+
+export interface UpdateOtpContactResponse {
+    message: string;
+    email: string;
+    phone: string;
+    verification_method: OtpChannel;
+}
+
 export interface ForgotPasswordRequest {
     email: string;
     verification_method?: OtpChannel;
@@ -175,6 +189,7 @@ export interface GymFormInnerProps {
         memberCount: string;
         phone: string;
         email: string;
+        verification_method: OtpChannel;
         gymLicense: File | null;
         gymPhoto: File | null;
     };
@@ -203,6 +218,7 @@ export interface CoachFormInnerProps {
         lastName: string;
         email: string;
         phone: string;
+        verification_method: OtpChannel;
         city: string;
         area: string;
         specialization: string[];

@@ -94,6 +94,8 @@
     "goToHome": "Go to Home",
     "verifyEmail": "Verify Email",
     "otpSent": "We've sent a 6-digit code to your email.",
+    "otpSentEmail": "We've sent a 6-digit code to your email.",
+    "otpSentWhatsapp": "We've sent a 6-digit code to your WhatsApp.",
     "verifyAndComplete": "Verify & Complete",
     "returnToLogin": "Return to Login",
     "requestAccessSuccessTitle": "Request Received",
@@ -120,6 +122,13 @@
     "otpSubtitle": "We've sent a 6-digit code to your registered device.",
     "channelHintWhatsapp": "Your verification code will be sent to your WhatsApp.",
     "channelHintEmail": "Your verification code will be sent to your email.",
+    "activationChannelLabel": "Activation Code Delivery",
+    "whatsappOption": "WhatsApp",
+    "emailOption": "Email",
+    "editPhone": "Edit phone",
+    "editEmail": "Edit email",
+    "saveAndResend": "Save & Resend",
+    "cancelEdit": "Cancel",
     "resendCode": "Resend Code",
     "resendViaWhatsapp": "Resend Code via WhatsApp",
     "resendViaEmail": "Resend Code via Email",
@@ -217,6 +226,10 @@
     "description": "Access the world's most elite performance coaches. Filter by discipline, experience, and specialization.",
     "searchPlaceholder": "Search by name or tier...",
     "allSpecialties": "All Specialties",
+    "allCertifications": "All Coaches",
+    "certifiedOnly": "Certified",
+    "uncertifiedOnly": "Not Certified",
+    "certifiedBadge": "Certified",
     "reset": "Reset",
     "strength": "Strength",
     "endurance": "Endurance",
@@ -657,7 +670,7 @@
     "Plans": "Membership Plans",
     "getStarted": "Get Started",
     "getStartedCount": "{count, plural, =0 {No Get Started clicks yet} one {1 person clicked Get Started} other {# people clicked Get Started}}",
-    "planInterestMessage": "Hi, I want to subscribe to the {plan} plan. Duration: {duration}. Price: {price}.",
+    "planInterestMessage": "Hi, I'd like to subscribe to this plan:\n• Plan: {plan}\n• Duration: {duration}\n• Price: {price}",
     "planInterestError": "Couldn't start this plan conversation. Please try again.",
     "peakState": "Peak State",
     "gym": "Gym",
@@ -1015,6 +1028,17 @@
     "passwordTitle": "Change Password",
     "passwordSubtitle": "Update the password used to sign in",
     "changePasswordError": "Couldn't update your password",
+    "deleteAccountTitle": "Delete Account",
+    "deleteAccountSubtitle": "Permanently delete your account and all associated data",
+    "deleteAccountWarning": "Deleting your account is permanent. Your profile, posts, messages, and access credentials will be removed, and you will be signed out immediately. You can register again later with the same email or phone number.",
+    "deleteAccountButton": "Delete Account",
+    "deleteAccountConfirmTitle": "Are you sure you want to delete your account?",
+    "deleteAccountConfirmDesc": "This action cannot be undone and you will be logged out immediately.",
+    "deleteAccountConfirmButton": "Yes, Delete My Account",
+    "deleteAccountCancel": "Cancel",
+    "deleteAccountDeleting": "Deleting...",
+    "deleteAccountSuccess": "Your account has been deleted.",
+    "deleteAccountError": "Couldn't delete your account. Please try again.",
     "chatTitle": "Chat",
     "chatSubtitle": "Control who can message you and your status",
     "chatLoadError": "Couldn't load chat settings.",
@@ -1124,6 +1148,7 @@
   },
   "Common": {
     "clear": "Clear",
+    "optional": "Optional",
     "scrollToTop": "Scroll to top"
   },
   "Stories": {
@@ -1227,6 +1252,7 @@
     "filterOpen": "Open Jobs",
     "filterClosed": "Closed Jobs",
     "filterByJobTitle": "Filter by job title",
+    "filterByPost": "Filter by job post",
     "filterByStatus": "Filter by status",
     "filterBySpecialization": "Filter by specialization"
   },
@@ -1282,8 +1308,8 @@
             "name": "Front Raise",
             "tip": "Lift to eye level, no swinging.",
             "sets": "3 x 12",
-            "description": "Hold the weight in front of your thighs. Lift it forward and up to eye level with straight arms, then lower with control. No swinging or leaning back.",
-            "failureTip": "Go until you can't raise the weight to eye level without using momentum. Stop the set the moment your form breaks.",
+            "description": "Hold a dumbbell in each hand in front of your thighs. Lift them forward and up to eye level with straight arms, then lower with control. No swinging or leaning back.",
+            "failureTip": "Go until you can't raise the dumbbells to eye level without using momentum. Stop the set the moment your form breaks.",
             "image": "/images/exercises/front/shoulder/Front-raise.webp"
           }
         ]
@@ -1294,11 +1320,11 @@
         "exercises": [
           {
             "slug": "bench-press",
-            "name": "Bench Press",
-            "tip": "Lower to mid-chest, drive up through your feet.",
+            "name": "Chest Press Machine",
+            "tip": "Push the handles forward and squeeze your chest.",
             "sets": "4 x 8",
-            "description": "Lie on the bench, grip slightly wider than your shoulders. Lower the bar to mid-chest, then drive it back up while keeping your feet planted and back stable.",
-            "failureTip": "Always train heavy chest with a spotter. Push until you can't lock out a rep, then let the spotter help you grind out the final 1-2 reps.",
+            "description": "Sit upright in the chest press machine with your back flat against the pad and handles aligned at mid-chest. Press the handles forward until your arms are nearly extended, squeeze your chest, then return slowly.",
+            "failureTip": "Since the machine keeps the path stable, it's safe to push right to failure — keep pressing until you can't extend the handles fully, then squeeze out 2-3 short partial reps.",
             "image": "/images/exercises/front/chest/chest-press.webp"
           },
           {
@@ -1360,11 +1386,11 @@
         "exercises": [
           {
             "slug": "reverse-curl",
-            "name": "Reverse Curl",
-            "tip": "Overhand grip, slow and steady.",
+            "name": "Barbell Forearm Curl",
+            "tip": "Keep elbows pinned, curl with forearm control.",
             "sets": "3 x 12",
-            "description": "Hold the bar with an overhand grip. Curl it up keeping your wrists firm, then lower slowly. Builds the top of the forearm and grip strength.",
-            "failureTip": "Use a weight that's hard by rep 10. Push until your grip starts to fail, then squeeze out 2-3 partial reps.",
+            "description": "Stand tall holding a barbell at thigh level with elbows pinned to your sides. Curl the bar upward while focusing on squeezing your forearms, then lower slowly under full control.",
+            "failureTip": "Use a weight that challenges your forearms by rep 10. Push until your grip and forearms fatigue, then squeeze out 2-3 partial reps.",
             "image": "/images/exercises/front/forearms/Reverse Curl.webp"
           },
           {
@@ -1453,7 +1479,7 @@
             "name": "Shrugs",
             "tip": "Lift your shoulders to your ears, hold a second.",
             "sets": "4 x 15",
-            "description": "Hold a heavy weight at your sides. Shrug your shoulders straight up toward your ears, hold the squeeze for a second, then lower slowly.",
+            "description": "Hold a heavy dumbbell in each hand at your sides. Shrug your shoulders straight up toward your ears, hold the squeeze for a second, then lower slowly.",
             "failureTip": "Use a heavy load and keep shrugging until you can barely lift your shoulders, then hold a hard squeeze at the top for 15-20 seconds.",
             "image": "/images/exercises/back/traps/Shrugs.webp"
           },
@@ -1483,11 +1509,11 @@
           },
           {
             "slug": "bent-over-row",
-            "name": "Bent-over Row",
-            "tip": "Flat back, pull to your waist.",
+            "name": "T-Bar Row Machine",
+            "tip": "Chest on the pad, pull the handles back.",
             "sets": "4 x 10",
-            "description": "Hinge forward with a flat back, holding the bar. Pull it to your lower stomach by squeezing your back, then lower under control.",
-            "failureTip": "When you can't pull the bar all the way to your waist, allow a tiny bit of body english and keep rowing partial reps to finish the set.",
+            "description": "Brace your chest firmly against the angled pad and grip the handles. Pull them back by driving your elbows behind you and squeezing your mid-back and lats, then lower under control.",
+            "failureTip": "Keep your chest glued to the pad and row until you can't bring the handles all the way back, then finish with a few controlled half-reps.",
             "image": "/images/exercises/back/back/t-bar machiene.webp"
           },
           {
@@ -1510,8 +1536,8 @@
             "name": "Triceps Dips",
             "tip": "Lower until your elbows hit 90 degrees.",
             "sets": "3 x 12",
-            "description": "Support yourself on parallel bars or a bench. Lower your body by bending your elbows to about 90 degrees, then press back up to lockout.",
-            "failureTip": "When you can't press back up from the bottom, use your legs (on a bench) to assist slightly and keep going with slow negatives.",
+            "description": "Support yourself on parallel bars with an upright torso. Lower your body by bending your elbows to about 90 degrees, then press back up to lockout.",
+            "failureTip": "Do strict bodyweight dips until you can't press back up from the bottom, then finish with slow, controlled negatives.",
             "image": "/images/exercises/back/triceps/Triceps Dips.webp"
           },
           {
@@ -1573,10 +1599,10 @@
         "exercises": [
           {
             "slug": "leg-curl",
-            "name": "Leg Curl",
+            "name": "Lying Leg Curl",
             "tip": "Curl slowly, squeeze the back of the thigh.",
             "sets": "3 x 12",
-            "description": "Lie or sit in the machine. Curl the pad toward you by bending your knees, squeeze the hamstrings hard, then lower slowly under control.",
+            "description": "Lie face down on the leg curl bench with the pad just above your heels. Curl the pad up toward your glutes, squeeze your hamstrings hard, then lower slowly under control.",
             "failureTip": "Curl until you can't bring the pad all the way in, then fight the negative slowly on each remaining rep until the hamstrings give out.",
             "image": "/images/exercises/back/hamstrings/Leg Curl.webp"
           },
@@ -1600,7 +1626,7 @@
             "name": "Standing Calf Raise",
             "tip": "Rise up high, pause at the top.",
             "sets": "4 x 15",
-            "description": "Stand with the balls of your feet on a step. Rise up as high as you can onto your toes, pause, then lower your heels for a deep stretch.",
+            "description": "Stand on the machine platform with your shoulders under the pads and the balls of your feet on the edge. Rise up as high as you can onto your toes, pause, then lower your heels for a deep stretch.",
             "failureTip": "Calves are stubborn — keep raising until you can't rise onto your toes anymore, then do slow partial reps and a long stretch at the bottom.",
             "image": "/images/exercises/back/calves/Standing Calf Raise.webp"
           },
@@ -1628,6 +1654,8 @@
   },
   "Calculator": {
     "title": "Fitness Calculator",
+    "headerTitle": "Fitness",
+    "highlight": "Calculator",
     "desc": "Calculate your Body Mass Index (BMI), Basal Metabolic Rate (BMR), and Total Daily Energy Expenditure (TDEE) to align your nutrition goals.",
     "weight": "Weight (kg)",
     "height": "Height (cm)",

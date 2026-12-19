@@ -108,7 +108,11 @@ export function MyApplicationCard({ app }: MyApplicationCardProps) {
             <div className={styles.actions}>
                 <button
                     className={styles.cvButton}
-                    onClick={() => app.cv && window.open(app.cv, '_blank', 'noopener,noreferrer')}
+                    onClick={() =>
+                        app.cv &&
+                        /^(https?:\/\/|\/)/i.test(app.cv) &&
+                        window.open(app.cv, '_blank', 'noopener,noreferrer')
+                    }
                     disabled={!app.cv}
                 >
                     <FileText size={16} />

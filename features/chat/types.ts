@@ -94,6 +94,7 @@ export type ChatServerEvent =
     | { type: 'message.new';        conversationId: string; message: ChatMessage }
     | { type: 'message.updated';    conversationId: string; message: ChatMessage }
     | { type: 'message.deleted';    conversationId: string; messageId: string }
+    | { type: 'conversation.read';  conversationId: string; userId: string; lastReadAt: string }
     | { type: 'typing.update';      conversationId: string; userId: string; isTyping: boolean }
     | { type: 'presence.update';    userId: string; status: PresenceStatus }
     | { type: 'notification.new';     notification: AppNotification; unreadCount: number }

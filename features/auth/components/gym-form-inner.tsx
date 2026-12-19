@@ -16,6 +16,7 @@ import { LiveValidate } from '@/components/shared/live-validate';
 import { FormPersist } from '@/components/shared/form-persist';
 import { WhyWeAsk } from '@/components/shared/why-we-ask';
 import { GymFormInnerProps } from '../types';
+import { ActivationChannelSelector } from './activation-channel-selector';
 import { useR2Upload } from '@/hooks/use-r2-upload';
 import toast from 'react-hot-toast';
 
@@ -82,7 +83,12 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
         if (result.city) setFieldValue('city', result.city);
         if (result.area) setFieldValue('area', result.area);
         const streetParts = [result.building, result.road].filter(Boolean);
-        if (streetParts.length > 0) setFieldValue('gymAddress', streetParts.join(' '));
+        const detailedAddress =
+            streetParts.length > 0
+                ? streetParts.join(' ')
+                : result.display_name ||
+                  [result.area, result.city].filter(Boolean).join(', ');
+        if (detailedAddress) setFieldValue('gymAddress', detailedAddress);
     }, [setFieldValue]);
 
     const { status: locStatus, error: locError, detect } = useLocationDetect(handleLocationSuccess);
@@ -310,6 +316,11 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
                     <ErrorMessage name="gymPhoto" component="div" className={styles.error} />
                 </div>
             </div>
+
+            <ActivationChannelSelector
+                value={values.verification_method}
+                onChange={(channel) => setFieldValue('verification_method', channel)}
+            />
 
             <div className={styles.submitWrapper}>
                 <button type="submit" disabled={isSubmitting || licenseUploading || photoUploading} className={styles.submitButton}>

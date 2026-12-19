@@ -4,19 +4,9 @@ import { useTranslations } from 'next-intl';
 import { CheckmarkCircle24Regular } from '@fluentui/react-icons';
 import { Link } from '@/i18n/routing';
 import { useState } from 'react';
-import { useAuthRequest } from '@/features/auth/hooks/useAuthRequest';
-import { useResendCooldown } from '@/features/auth/hooks/useResendCooldown';
-import toast from 'react-hot-toast';
-import { toastApiError } from '@/utils/toast-api-error';
 import type { OtpChannel } from '@/features/auth/types';
 
 const METHOD_KEY = 'request-access-otp-method';
-const RESEND_UNTIL_KEY = 'request-access-resend-until';
-
-const getStoredRequestId = () => {
-    if (typeof window === 'undefined') return null;
-    return sessionStorage.getItem('request-access-id');
-};
 
 const getStoredMethod = (): OtpChannel => {
     if (typeof window === 'undefined') return 'whatsapp';
@@ -39,32 +29,7 @@ const styles = {
 
 export default function RequestAccessSuccessPage() {
     const t = useTranslations();
-    const { updateCommunicationPreference, updateCommunicationPreferenceMutation } = useAuthRequest();
-    const [requestId] = useState<string | null>(getStoredRequestId);
-    const [method, setMethod] = useState<OtpChannel>(getStoredMethod);
-    const { secondsLeft, isCoolingDown, start: startCooldown } = useResendCooldown({
-        storageKey: RESEND_UNTIL_KEY,
-    });
-
-    const isSwitchDisabled = updateCommunicationPreferenceMutation.isPending || isCoolingDown;
-
-    const handleSwitchMethod = async () => {
-        if (!requestId || isSwitchDisabled) return;
-        const nextMethod: OtpChannel = method === 'whatsapp' ? 'email' : 'whatsapp';
-        try {
-            await updateCommunicationPreference({
-                requestId,
-                communication_preference: nextMethod,
-            });
-            setMethod(nextMethod);
-            localStorage.setItem(METHOD_KEY, nextMethod);
-            // Start a fresh 15s cooldown, persisted so it survives reload/lang-switch.
-            startCooldown();
-            toast.success(t('Auth.activationCodeSent'));
-        } catch (error) {
-            toastApiError(error, t('Validation.error'));
-        }
-    };
+    const [method] = useState<OtpChannel>(getStoredMethod);
 
     return (
         <div className={styles.container}>
@@ -82,31 +47,12 @@ export default function RequestAccessSuccessPage() {
                 </p>
             </div>
 
-            <div className="w-full max-w-md bg-white/2 border border-white/5 rounded-2xl p-5 space-y-4 text-center">
-                {/* Always tell the user where the code is going (WhatsApp by default). */}
+            <div className="w-full max-w-md bg-white/2 border border-white/5 rounded-2xl p-4 text-center">
                 <p className="text-center text-[12px] font-semibold text-primary bg-primary/5 border border-primary/15 rounded-xl py-2.5 px-4">
                     {method === 'whatsapp'
                         ? t('Auth.channelHintWhatsapp')
                         : t('Auth.channelHintEmail')}
                 </p>
-                {requestId && (
-                    <button
-                        type="button"
-                        onClick={handleSwitchMethod}
-                        disabled={isSwitchDisabled}
-                        className="w-full py-4 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/45 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary/10"
-                    >
-                        {updateCommunicationPreferenceMutation.isPending ? (
-                            <div className="w-5 h-5 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
-                        ) : isCoolingDown ? (
-                            t('Auth.resendCountdown', { seconds: secondsLeft })
-                        ) : method === 'whatsapp' ? (
-                            t('Auth.sendAsEmail')
-                        ) : (
-                            t('Auth.sendViaWhatsapp')
-                        )}
-                    </button>
-                )}
             </div>
 
             <div className={styles.actionWrapper}>

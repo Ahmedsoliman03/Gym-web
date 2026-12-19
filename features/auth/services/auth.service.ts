@@ -10,6 +10,8 @@ import {
     GoogleAuthResponse,
     GoogleSignupCompleteRequest,
     ResendOtpRequest,
+    UpdateOtpContactRequest,
+    UpdateOtpContactResponse,
     ResendActivationRequest,
     ForgotPasswordRequest,
     ResetPasswordRequest,
@@ -99,6 +101,15 @@ export const useResendOtpMutation = () => {
     return useMutation({
         mutationFn: async (values: ResendOtpRequest) => {
             const { data } = await api.post('/api/auth/resend-otp', values);
+            return data;
+        },
+    });
+};
+
+export const useUpdateOtpContactMutation = () => {
+    return useMutation({
+        mutationFn: async (values: UpdateOtpContactRequest) => {
+            const { data } = await api.post<UpdateOtpContactResponse>('/api/auth/update-otp-contact', values);
             return data;
         },
     });

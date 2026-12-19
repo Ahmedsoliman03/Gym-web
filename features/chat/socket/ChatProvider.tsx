@@ -281,6 +281,9 @@ export function ChatSocketProvider({ children }: { children: ReactNode }) {
                 case 'message.deleted':
                     messageHandlers.applyMessageDeleted(payload.conversationId, payload.messageId);
                     break;
+                case 'conversation.read':
+                    messageHandlers.applyConversationRead(payload.conversationId, payload.userId, payload.lastReadAt);
+                    break;
                 case 'typing.update':
                     applyTypingUpdate(payload.conversationId, payload.userId, payload.isTyping);
                     break;

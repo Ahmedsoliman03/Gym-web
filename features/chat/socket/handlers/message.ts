@@ -54,9 +54,26 @@ export function createMessageHandlers(qc: QueryClient, deps: MessageHandlerDeps)
 
         if (countsAsUnread) {
             deps.bumpUnread(conversationId);
-            // Audible alert for the incoming message (gym boxing-bell).
+        }
+        if (!isMine) {
+            // Audible alert for incoming messages (gym boxing-bell).
             playNewMessageSound();
         }
+    };
+
+    const applyConversationRead = (conversationId: string, userId: string, lastReadAt: string) => {
+        qc.setQueryData<ChatConversation[] | undefined>(chatKeys.conversations, (prev) =>
+            prev?.map((conv) =>
+                conv.id === conversationId
+                    ? {
+                          ...conv,
+                          participants: conv.participants.map((p) =>
+                              p.user?.id === userId ? { ...p, lastReadAt } : p,
+                          ),
+                      }
+                    : conv,
+            ),
+        );
     };
 
     const applyMessageUpdated = (conversationId: string, message: ChatMessage) => {
@@ -81,5 +98,5 @@ export function createMessageHandlers(qc: QueryClient, deps: MessageHandlerDeps)
         qc.invalidateQueries({ queryKey: chatKeys.conversations });
     };
 
-    return { applyMessageNew, applyMessageUpdated, applyMessageDeleted };
+    return { applyMessageNew, applyMessageUpdated, applyMessageDeleted, applyConversationRead };
 }

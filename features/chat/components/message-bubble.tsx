@@ -189,7 +189,7 @@ export const MessageBubble = ({
                 ) : (
                     message.body && (
                         <>
-                            <div className={styles.body}>{renderBody(message.body)}</div>
+                            <div dir="auto" className={styles.body}>{renderBody(message.body)}</div>
                             {phoneNumbers.length > 0 && (
                                 <div className="mt-2 flex flex-col gap-1.5">
                                     {phoneNumbers.map((phone, idx) => (
