@@ -7,7 +7,8 @@ export type NotificationType =
     | 'comment_reply'
     | 'reply_vote'
     | 'job_application'
-    | 'job_save';
+    | 'job_save'
+    | 'gym_coach_added';
 
 export interface NotificationActor {
     id: string;
@@ -27,6 +28,7 @@ export interface NotificationData {
     jobId?: string;
     applicationId?: string;
     vote?: 'up' | 'down';
+    workspaceUrl?: string;
 }
 
 export interface AppNotification {

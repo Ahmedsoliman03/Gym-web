@@ -114,6 +114,11 @@ export const resolveNotificationTarget = (notification: AppNotification): Notifi
         case "job_save":
             return data.jobId ? { href: `/jobs/${data.jobId}` } : null;
 
+        case "gym_coach_added":
+            return typeof data.workspaceUrl === "string" && data.workspaceUrl
+                ? { href: data.workspaceUrl }
+                : null;
+
         default:
             return null;
     }

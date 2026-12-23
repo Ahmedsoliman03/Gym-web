@@ -7,6 +7,7 @@ import {
     Briefcase,
     Bell,
     Bookmark,
+    Dumbbell,
     Share2,
     Trash2,
     User as UserIcon,
@@ -27,6 +28,7 @@ const TYPE_ICON: Record<NotificationType, LucideIcon> = {
     reply_vote: Heart,
     job_application: Briefcase,
     job_save: Bookmark,
+    gym_coach_added: Dumbbell,
 };
 
 // All notification types share the primary (green) accent for a consistent look.
@@ -40,6 +42,7 @@ const TYPE_ACCENT: Record<NotificationType, string> = {
     reply_vote: "bg-primary/20 text-primary",
     job_application: "bg-primary/20 text-primary",
     job_save: "bg-primary/20 text-primary",
+    gym_coach_added: "bg-primary/20 text-primary",
 };
 
 const styles = {
