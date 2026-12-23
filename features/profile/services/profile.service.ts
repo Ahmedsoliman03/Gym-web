@@ -175,6 +175,8 @@ export const useUpdateProfileMutation = () => {
             queryClient.invalidateQueries({ queryKey: ['profile'] });
             queryClient.invalidateQueries({ queryKey: ['session'] });
             queryClient.invalidateQueries({ queryKey: plansKeys.usage });
+            queryClient.invalidateQueries({ queryKey: ['referrals', 'me'] });
+            queryClient.invalidateQueries({ queryKey: ['system', 'workspaces', 'me'] });
         },
     });
 };
