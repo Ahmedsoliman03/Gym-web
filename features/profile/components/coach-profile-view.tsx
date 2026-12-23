@@ -12,6 +12,8 @@ import type { CoachProfileViewModel, ProfilePlan } from "../types";
 import type { Story } from "@/features/stories/types";
 import { triggerChatOpen } from "@/features/chat/hooks/use-chat";
 import { usePlanGetStartedMutation } from "../services/profile.service";
+import { useProfileUser } from "../hooks/useProfileUser";
+import { useRouter } from "@/i18n/routing";
 import { ProfilePosts } from "./profile-posts";
 import { SocialMediaLinks } from "./social-media-links";
 import { sectionDomId } from "../checklist-sections";
@@ -41,6 +43,8 @@ export const CoachProfileView = ({
 }) => {
   const t = useTranslations("Profile");
   const tChat = useTranslations("Chat");
+  const router = useRouter();
+  const { profile } = useProfileUser();
   const plansRef = useRef<HTMLDivElement>(null);
   const planGetStarted = usePlanGetStartedMutation();
 
@@ -57,6 +61,10 @@ export const CoachProfileView = ({
 
   const handlePlanGetStarted = (plan: ProfilePlan) => {
     if (!plan.id) return;
+    if (!profile) {
+      router.push('/login');
+      return;
+    }
     planGetStarted.mutate(
       {
         ownerType: 'coach',

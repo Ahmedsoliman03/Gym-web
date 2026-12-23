@@ -84,6 +84,10 @@ export const NotificationsMenu = ({
             queryClient.invalidateQueries({ queryKey: key });
         }
 
+        if (target.href.startsWith("http://") || target.href.startsWith("https://")) {
+            window.location.href = target.href;
+            return;
+        }
         router.push(target.href);
     };
 

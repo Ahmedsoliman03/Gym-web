@@ -25,8 +25,17 @@ const processQueue = (error: unknown = null) => {
     failedQueue = [];
 };
 
+const getBasePath = (): string => {
+    if (typeof window === 'undefined') return '';
+    if (window.location.pathname.startsWith('/platform')) return '/platform';
+    if (window.location.pathname.startsWith('/system')) return '/system';
+    return '';
+};
+
 api.interceptors.request.use((config) => {
     if (typeof window !== 'undefined') {
+        const base = getBasePath();
+        config.baseURL = base || '/';
         const pathWithoutBase = window.location.pathname.replace(/^\/(platform|system)(?=\/|$)/, '') || '/';
         const match = pathWithoutBase.match(/^\/(en|ar)(?:\/|$)/);
         const locale = match ? match[1] : 'en';
@@ -49,6 +58,7 @@ const redirectToLogin = () => {
         '/login',
         '/register',
         '/verify-otp',
+        '/forgot-password',
         '/request-access',
         '/activate',
         '/complete-google-signup',
@@ -76,6 +86,8 @@ api.interceptors.response.use(
             url.includes('/api/auth/token/refresh') ||
             url.includes('/api/auth/login') ||
             url.includes('/api/auth/register') ||
+            url.includes('/api/auth/forgot-password') ||
+            url.includes('/api/auth/reset-password') ||
             url.includes('/api/auth/google');
 
         if (error.response?.status === 401 && originalRequest && !originalRequest._retry && !isAuthEndpoint) {
@@ -92,7 +104,8 @@ api.interceptors.response.use(
 
             try {
                 // Call backend refresh endpoint (which reads the refresh_token cookie and sets fresh cookies)
-                await axios.post('/api/auth/token/refresh', {}, { withCredentials: true });
+                const base = getBasePath();
+                await axios.post(`${base}/api/auth/token/refresh`, {}, { withCredentials: true });
                 processQueue();
                 return api(originalRequest);
             } catch (refreshError) {

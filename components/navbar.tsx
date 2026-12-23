@@ -33,6 +33,8 @@ export const Navbar = () => {
   const isAuthPage =
     pathname.includes("/login") ||
     pathname.includes("/register") ||
+    pathname.includes("/verify-otp") ||
+    pathname.includes("/forgot-password") ||
     pathname.includes("/request-access") ||
     pathname.includes("/activate");
 

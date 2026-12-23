@@ -13,3 +13,4 @@ export function ChatWrapper() {
     if (!profile) return null;
     return <ChatWidget />;
 }
+

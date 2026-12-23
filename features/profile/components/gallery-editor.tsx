@@ -29,6 +29,7 @@ export const GalleryEditor = ({
   onChange,
   onUploadingChange,
   title,
+  fileType = 'gym_photo',
 }: GalleryEditorProps) => {
   const t = useTranslations("Profile");
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -86,7 +87,7 @@ export const GalleryEditor = ({
         const absIdx = startIdx + i;
         setUploadingIndexes((prev) => ({ ...prev, [absIdx]: 0 }));
         try {
-          const path = await uploadFile(placeholders[i].file!, 'gym_photo', (percent) =>
+          const path = await uploadFile(placeholders[i].file!, fileType, (percent) =>
             setUploadingIndexes((prev) => ({ ...prev, [absIdx]: percent }))
           );
           current = applyUploadedGalleryPath(current, absIdx, path);

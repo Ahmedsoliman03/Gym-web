@@ -6,6 +6,8 @@ import {
     VerifyOTPRequest,
     ResendOtpRequest,
     UpdateOtpContactRequest,
+    ForgotPasswordRequest,
+    ResetPasswordRequest,
 } from '../types';
 import {
     useLoginMutation,
@@ -13,6 +15,8 @@ import {
     useVerifyOTPMutation,
     useResendOtpMutation,
     useUpdateOtpContactMutation,
+    useForgotPasswordMutation,
+    useResetPasswordMutation,
     useLogoutMutation,
 } from '../services/auth.service';
 
@@ -22,6 +26,8 @@ export const useAuthUser = () => {
     const verifyOTPMutation = useVerifyOTPMutation();
     const resendOtpMutation = useResendOtpMutation();
     const updateOtpContactMutation = useUpdateOtpContactMutation();
+    const forgotPasswordMutation = useForgotPasswordMutation();
+    const resetPasswordMutation = useResetPasswordMutation();
     const logoutMutation = useLogoutMutation();
 
     const login = async (values: LoginRequest) => {
@@ -44,6 +50,14 @@ export const useAuthUser = () => {
         return await updateOtpContactMutation.mutateAsync(values);
     };
 
+    const forgotPassword = async (values: ForgotPasswordRequest) => {
+        return await forgotPasswordMutation.mutateAsync(values);
+    };
+
+    const resetPassword = async (values: ResetPasswordRequest) => {
+        return await resetPasswordMutation.mutateAsync(values);
+    };
+
     const logout = async () => {
         return await logoutMutation.mutateAsync();
     };
@@ -54,18 +68,24 @@ export const useAuthUser = () => {
         verifyOTP,
         resendOtp,
         updateOtpContact,
+        forgotPassword,
+        resetPassword,
         logout,
         isLoading: loginMutation.isPending ||
             registerMutation.isPending ||
             verifyOTPMutation.isPending ||
             resendOtpMutation.isPending ||
             updateOtpContactMutation.isPending ||
+            forgotPasswordMutation.isPending ||
+            resetPasswordMutation.isPending ||
             logoutMutation.isPending,
         loginMutation,
         registerMutation,
         verifyOTPMutation,
         resendOtpMutation,
         updateOtpContactMutation,
+        forgotPasswordMutation,
+        resetPasswordMutation,
         logoutMutation,
     };
 };

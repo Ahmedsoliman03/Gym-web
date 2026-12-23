@@ -62,6 +62,7 @@ export default function proxy(request: NextRequest) {
         '/login',
         '/register',
         '/verify-otp',
+        '/forgot-password',
         '/request-access',
         '/activate',
         '/complete-google-signup',
@@ -90,7 +91,32 @@ export default function proxy(request: NextRequest) {
         authPaths.some((authPath) => path === authPath || path.startsWith(`${authPath}/`));
 
     const normalizeNextPath = (rawNext: string | null) => {
-        if (!rawNext || !rawNext.startsWith('/') || rawNext.startsWith('//')) return null;
+        if (!rawNext) return null;
+
+        // Allow safe cross-subdomain redirects (e.g. https://coach.gymspot.fit/... or https://iron.gym.gymspot.fit/...)
+        if (/^https?:\/\//i.test(rawNext)) {
+            try {
+                const parsed = new URL(rawNext);
+                const hostname = parsed.hostname.toLowerCase();
+                const isGymspotSubdomain =
+                    parsed.protocol === 'https:' &&
+                    (hostname === 'gymspot.fit' || hostname.endsWith('.gymspot.fit'));
+                const isLocalDev =
+                    process.env.NODE_ENV !== 'production' &&
+                    (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+                    (hostname === 'localhost' || hostname.endsWith('.localhost'));
+                if (isGymspotSubdomain || isLocalDev) {
+                    const nextPathWithoutLocale = stripLocale(parsed.pathname);
+                    if (isAuthFlowPath(nextPathWithoutLocale)) return null;
+                    return parsed.toString();
+                }
+            } catch {
+                return null;
+            }
+            return null;
+        }
+
+        if (!rawNext.startsWith('/') || rawNext.startsWith('//')) return null;
 
         try {
             const parsed = new URL(rawNext, request.url);
@@ -123,7 +149,11 @@ export default function proxy(request: NextRequest) {
     if (hasSession && isAuthPath && !isReauthLogin) {
         const nextPath = normalizeNextPath(request.nextUrl.searchParams.get('next'));
         if (nextPath) {
-            return NextResponse.redirect(new URL(nextPath, request.nextUrl.origin));
+            return NextResponse.redirect(
+                /^https?:\/\//i.test(nextPath)
+                    ? nextPath
+                    : new URL(nextPath, request.nextUrl.origin)
+            );
         }
         const redirectUrl = request.nextUrl.clone();
         redirectUrl.pathname = `/${locale}`;
@@ -180,10 +210,18 @@ export default function proxy(request: NextRequest) {
 
     const response = intlMiddleware(request);
     if (hasStaleCookies || isReauthLogin) {
-        response.cookies.delete('access_token');
-        response.cookies.delete('refresh_token');
-        response.cookies.delete('token');
-        response.cookies.delete('user_type');
+        const cookieDomain = process.env.COOKIE_DOMAIN;
+        const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+        const staleNames = ['access_token', 'refresh_token', 'token', 'user_type'];
+        for (const name of staleNames) {
+            response.cookies.delete(name);
+            if (cookieDomain) {
+                response.headers.append(
+                    'Set-Cookie',
+                    `${name}=; Max-Age=0; path=/; SameSite=Lax; Domain=${cookieDomain}${secureFlag}`
+                );
+            }
+        }
     }
     return response;
 }
