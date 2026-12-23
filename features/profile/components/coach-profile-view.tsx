@@ -16,6 +16,7 @@ import { useProfileUser } from "../hooks/useProfileUser";
 import { useRouter } from "@/i18n/routing";
 import { ProfilePosts } from "./profile-posts";
 import { SocialMediaLinks } from "./social-media-links";
+import { ReferralMilestoneCard } from "./referral-milestone-card";
 import { sectionDomId } from "../checklist-sections";
 
 const styles = {
@@ -100,6 +101,8 @@ export const CoachProfileView = ({
         specializations={isOwner ? data.specializations : undefined}
         email={isOwner ? email : undefined}
       />
+
+      {isOwner ? <ReferralMilestoneCard /> : null}
 
       <div className={styles.philosophyWrapper}>
         <CoachPhilosophy

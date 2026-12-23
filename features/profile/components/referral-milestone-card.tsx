@@ -78,7 +78,7 @@ export function ReferralMilestoneCard() {
         : "Your Gym PT System";
 
   return (
-    <div className="mb-6 rounded-2xl border border-white/10 bg-[#161B2B] p-4 sm:p-5">
+    <div className="rounded-2xl border border-white/10 bg-[#161B2B] p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-sm font-bold text-primary">
