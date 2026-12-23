@@ -9,7 +9,6 @@ import { CoachProfileView } from "@/features/profile/components/coach-profile-vi
 import { GymProfileView } from "@/features/profile/components/gym-profile-view";
 import { ClientProfileView } from "@/features/profile/components/client-profile-view";
 import { ProfileTabs } from "@/features/profile/components/profile-tabs";
-import { ReferralMilestoneCard } from "@/features/profile/components/referral-milestone-card";
 import { GLoader } from "@/components/ui/g-loader";
 
 const styles = {
@@ -135,9 +134,6 @@ export default function ProfilePage() {
   return (
     <main className={styles.main}>
       <div className={styles.container}>
-        {(profile.userType === "coach" || profile.userType === "gym") ? (
-          <ReferralMilestoneCard />
-        ) : null}
         <Suspense fallback={null}>
           <ProfileTabs userType={profile.userType}>
             {renderProfile()}

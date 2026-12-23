@@ -27,6 +27,7 @@ import { SocialMediaLinks } from "./social-media-links";
 import { sectionDomId } from "../checklist-sections";
 import { useTextTranslation } from "@/hooks/use-text-translation";
 import { ProfileVisitorActions } from "./profile-visitor-actions";
+import { ReferralMilestoneCard } from "./referral-milestone-card";
 
 const styles = {
   container: "space-y-8",
@@ -287,6 +288,8 @@ export const GymProfileView = ({
           )}
         </div>
       </div>
+
+      {isOwner ? <ReferralMilestoneCard /> : null}
 
       <SharePostModal
         isOpen={shareOpen}
