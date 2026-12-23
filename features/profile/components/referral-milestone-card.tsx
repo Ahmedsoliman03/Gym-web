@@ -145,12 +145,6 @@ export function ReferralMilestoneCard() {
           <code className="text-xs text-primary break-all select-all flex-1" dir="ltr">
             {milestone.referralLink}
           </code>
-          <span
-            className="inline-flex items-center justify-center rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary shrink-0"
-            dir="ltr"
-          >
-            {milestone.qualifiedCount} / {milestone.targetCount}
-          </span>
         </div>
       ) : null}
 
