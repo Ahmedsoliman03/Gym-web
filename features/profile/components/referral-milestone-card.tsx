@@ -17,6 +17,8 @@ interface WorkspaceMilestone {
   isLocked: boolean;
   lockReason: string;
   preLaunch: boolean;
+  freeMonths?: number;
+  startsAt?: string | null;
   effectiveExpiresAt: string | null;
   referralLink: string;
   workspaceUrl: string | null;
@@ -57,6 +59,15 @@ export function ReferralMilestoneCard() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const freeMonths = milestone.freeMonths ?? 6;
+  const formattedStartDate = milestone.startsAt
+    ? new Date(milestone.startsAt).toLocaleDateString(isAr ? "ar-EG" : "en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      })
+    : null;
+
   const title =
     milestone.workspaceType === "coach"
       ? isAr
@@ -82,14 +93,18 @@ export function ReferralMilestoneCard() {
               : milestone.isActive
                 ? milestone.preLaunch
                   ? isAr
-                    ? "تم فتح نظامك! فترة الـ 6 شهور المجانية ستبدأ فقط عند الإطلاق الرسمي."
-                    : "Workspace unlocked! Your 6 free months start only at official launch."
+                    ? `تم فتح نظامك! فترة الـ ${freeMonths} شهور المجانية ستبدأ فقط عند الإطلاق الرسمي.`
+                    : `Workspace unlocked! Your ${freeMonths} free months start only at official launch.`
                   : isAr
-                    ? "نظامك مفعل ومتاح للدخول مباشرة بنفس حسابك."
-                    : "Your system is active and ready with your same GymSpot login."
-                : isAr
-                  ? `ادعُ ${milestone.targetCount} كباتن أو جيمات مفعّلين لفتح 6 شهور مجانية.`
-                  : `Refer ${milestone.targetCount} qualified coaches or gyms to unlock 6 free months.`}
+                    ? `نظامك مفعل (${freeMonths} شهور مجانية) ومتاح للدخول مباشرة بنفس حسابك.`
+                    : `Your system is active (${freeMonths} free months) and ready with your same GymSpot login.`
+                : milestone.isUnlocked && formattedStartDate
+                  ? isAr
+                    ? `تم فتح نظامك (${freeMonths} شهور مجانية) وسيبدأ التفعيل في ${formattedStartDate}.`
+                    : `Workspace unlocked (${freeMonths} free months) and scheduled to start on ${formattedStartDate}.`
+                  : isAr
+                    ? `ادعُ ${milestone.targetCount} كباتن أو جيمات مفعّلين لفتح ${freeMonths} شهور مجانية.`
+                    : `Refer ${milestone.targetCount} qualified coaches or gyms to unlock ${freeMonths} free months.`}
           </p>
         </div>
 
@@ -130,6 +145,12 @@ export function ReferralMilestoneCard() {
           <code className="text-xs text-primary break-all select-all flex-1" dir="ltr">
             {milestone.referralLink}
           </code>
+          <span
+            className="inline-flex items-center justify-center rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary shrink-0"
+            dir="ltr"
+          >
+            {milestone.qualifiedCount} / {milestone.targetCount}
+          </span>
         </div>
       ) : null}
 
