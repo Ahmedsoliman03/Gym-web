@@ -46,9 +46,14 @@ export default function proxy(request: NextRequest) {
         }
     }
 
-    // 2. Check for valid (unexpired) token in cookies ('access_token', 'refresh_token', legacy 'token')
-    const accessToken = request.cookies.get('access_token')?.value || request.cookies.get('token')?.value;
-    const refreshToken = request.cookies.get('refresh_token')?.value;
+    // 2. Check for valid (unexpired) token in cookies (configured names; legacy 'token' only in default prod mode)
+    const authCookieName = process.env.JWT_AUTH_COOKIE || 'access_token';
+    const refreshCookieName = process.env.JWT_REFRESH_COOKIE || 'refresh_token';
+    const userTypeCookieName = process.env.USER_TYPE_COOKIE || 'user_type';
+    const accessToken =
+        request.cookies.get(authCookieName)?.value ||
+        (authCookieName === 'access_token' ? request.cookies.get('token')?.value : undefined);
+    const refreshToken = request.cookies.get(refreshCookieName)?.value;
     const validAccessPayload = accessToken ? decodeJwt(accessToken) : null;
     const validRefreshPayload = refreshToken ? decodeJwt(refreshToken) : null;
     const hasStaleCookies = Boolean(accessToken || refreshToken) && !validAccessPayload && !validRefreshPayload;
@@ -212,7 +217,10 @@ export default function proxy(request: NextRequest) {
     if (hasStaleCookies || isReauthLogin) {
         const cookieDomain = process.env.COOKIE_DOMAIN;
         const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-        const staleNames = ['access_token', 'refresh_token', 'token', 'user_type'];
+        const staleNames =
+            authCookieName === 'access_token'
+                ? [authCookieName, refreshCookieName, 'token', userTypeCookieName]
+                : [authCookieName, refreshCookieName, userTypeCookieName];
         for (const name of staleNames) {
             response.cookies.delete(name);
             if (cookieDomain) {

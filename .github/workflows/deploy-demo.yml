@@ -40,8 +40,12 @@ jobs:
             NEXT_PUBLIC_SITE_URL=https://demo.gymspot.fit/platform
             NEXT_PUBLIC_SUPPORT_PHONE=201159133110
             NEXT_PUBLIC_GOOGLE_CLIENT_ID=1084455359833-v9bc1a931lgqd2fjc6uco9gcd43t8u7l.apps.googleusercontent.com
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+            COOKIE_DOMAIN=.gymspot.fit
+            JWT_AUTH_COOKIE=demo_access_token
+            JWT_REFRESH_COOKIE=demo_refresh_token
+            USER_TYPE_COOKIE=demo_user_type
+          cache-from: type=gha,scope=gym-web-demo
+          cache-to: type=gha,mode=max,scope=gym-web-demo
 
   deploy:
     name: Deploy to Demo VPS
