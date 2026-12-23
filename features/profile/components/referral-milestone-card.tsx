@@ -122,6 +122,17 @@ export function ReferralMilestoneCard() {
         </div>
       </div>
 
+      {milestone.referralLink ? (
+        <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-white/10 bg-[#0B0F1A] px-3 py-2">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 shrink-0">
+            {isAr ? "رابط الإحالة:" : "Referral Link:"}
+          </span>
+          <code className="text-xs text-primary break-all select-all flex-1" dir="ltr">
+            {milestone.referralLink}
+          </code>
+        </div>
+      ) : null}
+
       <div className="mt-4">
         <div className="flex items-center justify-between text-xs text-gray-400 mb-1.5">
           <span>{isAr ? "الإحالات المؤهلة" : "Qualified Referrals"}</span>
