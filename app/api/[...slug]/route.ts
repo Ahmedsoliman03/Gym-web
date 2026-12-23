@@ -5,7 +5,10 @@ import { cookies } from "next/headers";
 const NEXT_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 const API_WITH_PATH = NEXT_API_URL.endsWith("/api") ? NEXT_API_URL : `${NEXT_API_URL}/api`;
 const BACKEND_URL = API_WITH_PATH.endsWith("/") ? API_WITH_PATH : `${API_WITH_PATH}/`;
-const ACCESS_COOKIE_NAMES = ["access_token", "token"];
+const AUTH_COOKIE_NAME = process.env.JWT_AUTH_COOKIE || "access_token";
+const REFRESH_COOKIE_NAME = process.env.JWT_REFRESH_COOKIE || "refresh_token";
+const USER_TYPE_COOKIE_NAME = process.env.USER_TYPE_COOKIE || "user_type";
+const ACCESS_COOKIE_NAMES = AUTH_COOKIE_NAME === "access_token" ? ["access_token", "token"] : [AUTH_COOKIE_NAME];
 
 const getSetCookies = (response: Response): string[] => {
     return response.headers.getSetCookie?.() ?? [];
@@ -164,7 +167,9 @@ async function handleProxy(request: Request, params: { slug: string[] }) {
         }
 
         const cookieStore = await cookies();
-        const token = cookieStore.get('access_token')?.value || cookieStore.get('token')?.value;
+        const token =
+            cookieStore.get(AUTH_COOKIE_NAME)?.value ||
+            (AUTH_COOKIE_NAME === "access_token" ? cookieStore.get("token")?.value : undefined);
         if (token && !headers.has('Authorization')) {
             headers.set('Authorization', `Bearer ${token}`);
         }
@@ -248,7 +253,7 @@ async function handleProxy(request: Request, params: { slug: string[] }) {
                 if (userType) {
                     nextResponse.headers.append(
                         "Set-Cookie",
-                        `user_type=${userType}; Max-Age=604800; path=/; SameSite=Lax${cookieDomain}${secureFlag}`
+                        `${USER_TYPE_COOKIE_NAME}=${userType}; Max-Age=604800; path=/; SameSite=Lax${cookieDomain}${secureFlag}`
                     );
                 }
             } catch {
@@ -258,9 +263,9 @@ async function handleProxy(request: Request, params: { slug: string[] }) {
 
         // Force clear cookies on logout if they were not already cleared by a successful response
         if (path.endsWith("auth/logout")) {
-            nextResponse.headers.append("Set-Cookie", `access_token=; Max-Age=0; path=/; SameSite=Lax; HttpOnly${cookieDomain}${secureFlag}`);
-            nextResponse.headers.append("Set-Cookie", `refresh_token=; Max-Age=0; path=/; SameSite=Lax; HttpOnly${cookieDomain}${secureFlag}`);
-            nextResponse.headers.append("Set-Cookie", `user_type=; Max-Age=0; path=/; SameSite=Lax${cookieDomain}${secureFlag}`);
+            nextResponse.headers.append("Set-Cookie", `${AUTH_COOKIE_NAME}=; Max-Age=0; path=/; SameSite=Lax; HttpOnly${cookieDomain}${secureFlag}`);
+            nextResponse.headers.append("Set-Cookie", `${REFRESH_COOKIE_NAME}=; Max-Age=0; path=/; SameSite=Lax; HttpOnly${cookieDomain}${secureFlag}`);
+            nextResponse.headers.append("Set-Cookie", `${USER_TYPE_COOKIE_NAME}=; Max-Age=0; path=/; SameSite=Lax${cookieDomain}${secureFlag}`);
         }
 
         return nextResponse;

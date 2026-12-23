@@ -40,8 +40,12 @@ jobs:
             NEXT_PUBLIC_SITE_URL=https://gymspot.fit/platform
             NEXT_PUBLIC_SUPPORT_PHONE=201159133110
             NEXT_PUBLIC_GOOGLE_CLIENT_ID=1084455359833-v9bc1a931lgqd2fjc6uco9gcd43t8u7l.apps.googleusercontent.com
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+            COOKIE_DOMAIN=.gymspot.fit
+            JWT_AUTH_COOKIE=access_token
+            JWT_REFRESH_COOKIE=refresh_token
+            USER_TYPE_COOKIE=user_type
+          cache-from: type=gha,scope=gym-web-prod
+          cache-to: type=gha,mode=max,scope=gym-web-prod
 
   deploy:
     name: Deploy to Production VPS

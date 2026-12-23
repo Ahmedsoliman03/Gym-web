@@ -88,7 +88,10 @@ function userTypeFromJwt(token: string | undefined): UserType | undefined {
 export default async function HomePage() {
   const t = await getTranslations("Home");
   const cookieStore = await cookies();
-  const token = cookieStore.get("access_token")?.value || cookieStore.get("token")?.value;
+  const authCookieName = process.env.JWT_AUTH_COOKIE || "access_token";
+  const token =
+    cookieStore.get(authCookieName)?.value ||
+    (authCookieName === "access_token" ? cookieStore.get("token")?.value : undefined);
   const userType = userTypeFromJwt(token);
 
   const { headline, subtitle } = headlineKeyFor(userType);
