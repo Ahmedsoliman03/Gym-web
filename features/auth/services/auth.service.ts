@@ -195,11 +195,23 @@ export const useRequestAccessMutation = () => {
                 }
             });
 
+            if (!formData.has('invitationPromocode') && typeof window !== 'undefined') {
+                const urlPromo = new URLSearchParams(window.location.search).get('promo')?.trim();
+                const storedPromo = sessionStorage.getItem('referral_promo_code')?.trim();
+                const resolvedPromo = urlPromo || storedPromo;
+                if (resolvedPromo) {
+                    formData.append('invitationPromocode', resolvedPromo);
+                }
+            }
+
             const { data } = await api.post<RequestAccessResponse>('/api/request-access', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
             });
+            if (typeof window !== 'undefined') {
+                sessionStorage.removeItem('referral_promo_code');
+            }
             return data;
         }
     });

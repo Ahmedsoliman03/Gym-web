@@ -1,7 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import { ArrowLeft } from 'lucide-react';
 import GymRequestForm from './gym-request-form';
@@ -42,7 +43,20 @@ import { useRouter } from '@/i18n/routing';
 export default function RequestAccessForm() {
     const t = useTranslations();
     const router = useRouter();
+    const searchParams = useSearchParams();
     const [type, setType] = useState<'gym' | 'coach'>('gym');
+    const [referralPromo, setReferralPromo] = useState<string>('');
+
+    useEffect(() => {
+        const fromUrl = searchParams.get('promo')?.trim() || '';
+        if (fromUrl) {
+            sessionStorage.setItem('referral_promo_code', fromUrl);
+            setReferralPromo(fromUrl);
+        } else {
+            const stored = sessionStorage.getItem('referral_promo_code')?.trim() || '';
+            if (stored) setReferralPromo(stored);
+        }
+    }, [searchParams]);
 
     const handleSuccess = () => {
         router.push('/request-access/success');
@@ -60,6 +74,12 @@ export default function RequestAccessForm() {
                 <p className={styles.subtitle}>
                     {t('Auth.requestSubtitle')}
                 </p>
+                {referralPromo ? (
+                    <div className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                        <span>Referral:</span>
+                        <span dir="ltr">{referralPromo}</span>
+                    </div>
+                ) : null}
             </div>
 
             <div className={styles.formWrapper}>
