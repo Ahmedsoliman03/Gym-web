@@ -1,7 +1,7 @@
 "use client";
 
 import type { GymProfileViewModel, ProfilePlan } from "../types";
-import { MapPin, Users, Settings, Mail, Share2 } from "lucide-react";
+import { Briefcase, MapPin, Users, Settings, Mail, Share2 } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
@@ -257,18 +257,29 @@ export const GymProfileView = ({
               has no one to chat with on their own page. Mirrors the coach
               profile header, which already hides chat for the owner. */}
           {!isOwner && (
-            <ProfileVisitorActions
-              onChat={handleStartChat}
-              chatDisabled={!data.userId}
-              chatPending={startChat.isPending}
-              chatLabel={t('chat')}
-              onShare={() => setShareOpen(true)}
-              shareLabel={t('shareProfile')}
-              onBlock={() => setBlockOpen(true)}
-              blockDisabled={!data.userId}
-              blockPending={blockUser.isPending}
-              blockLabel={t('block')}
-            />
+            <>
+              <ProfileVisitorActions
+                onChat={handleStartChat}
+                chatDisabled={!data.userId}
+                chatPending={startChat.isPending}
+                chatLabel={t('chat')}
+                onShare={() => setShareOpen(true)}
+                shareLabel={t('shareProfile')}
+                onBlock={() => setBlockOpen(true)}
+                blockDisabled={!data.userId}
+                blockPending={blockUser.isPending}
+                blockLabel={t('block')}
+              />
+              {profile?.userType === 'coach' && (
+                <Link
+                  href={`/gyms/${profileId ?? data.id}/jobs`}
+                  className={styles.secondaryBtn}
+                >
+                  <Briefcase size={18} className="text-primary" />
+                  <span>{t('openJobs')}</span>
+                </Link>
+              )}
+            </>
           )}
           {isOwner && (
             <>
