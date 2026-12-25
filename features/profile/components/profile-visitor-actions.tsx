@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, MessageSquare, MoreHorizontal, Share2, UserX } from "lucide-react";
+import { Briefcase, Loader2, MessageSquare, MoreHorizontal, Share2, UserX } from "lucide-react";
+import { Link } from "@/i18n/routing";
 
 interface ProfileVisitorActionsProps {
   onChat: () => void;
@@ -15,6 +16,8 @@ interface ProfileVisitorActionsProps {
   blockPending?: boolean;
   blockLabel: string;
   moreLabel?: string;
+  openJobsHref?: string;
+  openJobsLabel?: string;
 }
 
 /**
@@ -33,6 +36,8 @@ export function ProfileVisitorActions({
   blockPending = false,
   blockLabel,
   moreLabel = "More options",
+  openJobsHref,
+  openJobsLabel,
 }: ProfileVisitorActionsProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -103,8 +108,19 @@ export function ProfileVisitorActions({
         {menuOpen && (
           <div
             role="menu"
-            className="absolute top-full mt-2 end-0 z-50 min-w-[150px] rounded-xl border border-white/10 bg-surface/95 backdrop-blur-md p-1.5 shadow-xl shadow-black/50"
+            className="absolute top-full mt-2 end-0 z-50 min-w-[170px] rounded-xl border border-white/10 bg-surface/95 backdrop-blur-md p-1.5 shadow-xl shadow-black/50 space-y-1"
           >
+            {openJobsHref && openJobsLabel && (
+              <Link
+                href={openJobsHref}
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-foreground/90 hover:bg-white/10 hover:text-primary transition-colors whitespace-nowrap"
+              >
+                <Briefcase size={16} className="text-primary" />
+                <span>{openJobsLabel}</span>
+              </Link>
+            )}
             <button
               type="button"
               role="menuitem"
