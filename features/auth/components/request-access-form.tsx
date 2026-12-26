@@ -105,15 +105,11 @@ export default function RequestAccessForm() {
                     </div>
                 </div>
 
-                {/* Both forms stay mounted and the inactive one is hidden, so
-                    each Formik instance keeps its entered data when the user
-                    toggles between Gym and Coach. */}
-                <div className={type === 'gym' ? undefined : 'hidden'}>
-                    <GymRequestForm onSuccess={handleSuccess} />
-                </div>
-                <div className={type === 'coach' ? undefined : 'hidden'}>
-                    <CoachRequestForm onSuccess={handleSuccess} />
-                </div>
+                {type === 'gym' ? (
+                    <GymRequestForm key="gym-request" onSuccess={handleSuccess} />
+                ) : (
+                    <CoachRequestForm key="coach-request" onSuccess={handleSuccess} />
+                )}
             </div>
 
             <div className={styles.footerNote}>
