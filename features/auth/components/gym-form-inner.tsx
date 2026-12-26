@@ -7,7 +7,8 @@ import {
     SpinnerIos20Regular, 
     ArrowRight24Regular, 
     ArrowUpload24Regular, 
-    Image24Regular 
+    Image24Regular,
+    DocumentPdf24Regular,
 } from '@fluentui/react-icons';
 import { LocationDetectButton } from '@/components/ui/location-detect-button';
 import { useLocationDetect, LocationResult } from '@/hooks/use-location-detect';
@@ -36,6 +37,8 @@ const styles = {
     submitIcon: "group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:rotate-180 inline-block"
 };
 
+const DOCUMENT_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,application/pdf,.pdf';
+
 export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInnerProps) {
     const t = useTranslations();
     const tLoc = useTranslations('Location');
@@ -43,23 +46,29 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
     const gymPhotoRef = useRef<HTMLInputElement>(null);
     const { uploadFile, uploadProgress } = useR2Upload();
     const [licenseUploading, setLicenseUploading] = useState(false);
-    const [licensePreview, setLicensePreview] = useState<string | null>(null);
+    const [licensePreview, setLicensePreview] = useState<{ url: string; isPdf: boolean; name: string } | null>(null);
     const [photoUploading, setPhotoUploading] = useState(false);
     const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
+    const handleLicenseUpload = async (file: File) => {
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        setLicensePreview({ url: isPdf ? '' : URL.createObjectURL(file), isPdf, name: file.name });
+        setLicenseUploading(true);
+        try {
+            const path = await uploadFile(file, 'license');
+            setFieldValue('gymLicense', path);
+        } catch {
+            toast.error('Upload failed');
+            setLicensePreview(null);
+        } finally {
+            setLicenseUploading(false);
+        }
+    };
+
     const licenseDrop = useFileDrop({
-        accept: 'image/*',
+        accept: DOCUMENT_ACCEPT,
         onFiles: async (files) => {
-            const file = files[0];
-            setLicensePreview(URL.createObjectURL(file));
-            setLicenseUploading(true);
-            try {
-                const path = await uploadFile(file, 'license');
-                setFieldValue('gymLicense', path);
-            } catch { 
-                toast.error('Upload failed'); 
-                setLicensePreview(null);
-            } finally { setLicenseUploading(false); }
+            await handleLicenseUpload(files[0]);
         },
     });
     const photoDrop = useFileDrop({
@@ -130,14 +139,14 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
                 {/* Phone */}
                 <div className={styles.fieldWrapper}>
                     <label className={styles.label}>{t('Auth.phone')}</label>
-                    <Field name="phone" className={styles.input} placeholder={t('Auth.phonePlaceholder')} />
+                    <Field id="gym-phone" name="phone" autoComplete="section-gym tel" className={styles.input} placeholder={t('Auth.phonePlaceholder')} />
                     <ErrorMessage name="phone" component="div" className={styles.error} />
                 </div>
 
                 {/* Email */}
                 <div className={`${styles.fieldWrapper} md:col-span-2`}>
                     <label className={styles.label}>{t('Auth.email')}</label>
-                    <Field name="email" type="email" className={styles.input} placeholder={t('Auth.emailPlaceholder')} />
+                    <Field id="gym-email" name="email" type="email" autoComplete="section-gym email" className={styles.input} placeholder={t('Auth.emailPlaceholder')} />
                     <ErrorMessage name="email" component="div" className={styles.error} />
                 </div>
             </div>
@@ -225,29 +234,33 @@ export function GymFormInner({ isSubmitting, values, setFieldValue }: GymFormInn
                             type="file"
                             name="gymLicense"
                             className="hidden"
-                            accept="image/*"
+                            accept={DOCUMENT_ACCEPT}
                             onChange={async (e) => {
                                 const file = e.currentTarget.files?.[0];
                                 if (!file) return;
                                 e.currentTarget.value = '';
-                                setLicensePreview(URL.createObjectURL(file));
-                                setLicenseUploading(true);
-                                try {
-                                    const path = await uploadFile(file, 'license');
-                                    setFieldValue('gymLicense', path);
-                                } catch { 
-                                    toast.error('Upload failed'); 
-                                    setLicensePreview(null);
-                                } finally { setLicenseUploading(false); }
+                                await handleLicenseUpload(file);
                             }}
                         />
                         {licensePreview ? (
                             <div className="relative w-full">
-                                <img 
-                                    src={licensePreview} 
-                                    alt="License Preview" 
-                                    className="w-full h-40 object-contain rounded-lg bg-black/20"
-                                />
+                                {licensePreview.isPdf ? (
+                                    <div className="w-full h-40 rounded-lg bg-black/20 flex flex-col items-center justify-center gap-2 px-4">
+                                        <DocumentPdf24Regular className="h-10 w-10 text-primary" />
+                                        <span className="text-xs font-bold text-foreground/80 truncate max-w-full">
+                                            {licensePreview.name}
+                                        </span>
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded">
+                                            PDF
+                                        </span>
+                                    </div>
+                                ) : (
+                                    <img 
+                                        src={licensePreview.url} 
+                                        alt="License Preview" 
+                                        className="w-full h-40 object-contain rounded-lg bg-black/20"
+                                    />
+                                )}
                                 {licenseUploading && (
                                     <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-white font-bold text-sm rounded-lg z-10">
                                         {uploadProgress}%

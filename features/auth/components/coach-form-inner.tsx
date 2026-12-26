@@ -7,6 +7,8 @@ import {
     SpinnerIos20Regular,
     ArrowRight24Regular,
     ArrowUpload24Regular,
+    Image24Regular,
+    DocumentPdf24Regular,
     Dismiss20Regular
 } from '@fluentui/react-icons';
 import { CustomMultiSelect } from '@/components/shared/custom-multi-select';
@@ -40,6 +42,8 @@ const styles = {
     submitIcon: "group-hover:translate-x-1 transition-transform rtl:rotate-180"
 };
 
+const DOCUMENT_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,application/pdf,.pdf';
+
 export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFormInnerProps) {
     const t = useTranslations();
     const tLoc = useTranslations('Location');
@@ -48,30 +52,62 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
     const { uploadFile, uploadMultipleFiles } = useR2Upload();
     const [photoUploading, setPhotoUploading] = useState(false);
     const [photoProgress, setPhotoProgress] = useState(0);
+    const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(null);
     const [certsUploading, setCertsUploading] = useState(false);
     const [certsProgress, setCertsProgress] = useState(0);
+    const [certPreviews, setCertPreviews] = useState<Record<string, { url: string | null; isPdf: boolean; name: string }>>({});
+
+    const handleProfilePhotoUpload = async (file: File) => {
+        setPhotoPreviewUrl(URL.createObjectURL(file));
+        setPhotoUploading(true);
+        setPhotoProgress(0);
+        try {
+            const path = await uploadFile(file, 'profile_photo', setPhotoProgress);
+            setFieldValue('profile_image', path);
+        } catch {
+            toast.error('Upload failed');
+            setPhotoPreviewUrl(null);
+        } finally {
+            setPhotoUploading(false);
+        }
+    };
+
+    const handleCertificationsUpload = async (newFiles: File[]) => {
+        setCertsUploading(true);
+        setCertsProgress(0);
+        try {
+            const paths = await uploadMultipleFiles(newFiles, 'certification', setCertsProgress);
+            const nextPreviews: Record<string, { url: string | null; isPdf: boolean; name: string }> = {};
+            paths.forEach((p, idx) => {
+                const file = newFiles[idx];
+                if (!file) return;
+                const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+                nextPreviews[p] = {
+                    url: isPdf ? null : URL.createObjectURL(file),
+                    isPdf,
+                    name: file.name,
+                };
+            });
+            setCertPreviews((prev) => ({ ...prev, ...nextPreviews }));
+            setFieldValue('certifications', [...values.certifications, ...paths]);
+        } catch {
+            toast.error('Upload failed');
+        } finally {
+            setCertsUploading(false);
+        }
+    };
 
     const profileImageDrop = useFileDrop({
         accept: 'image/*',
         onFiles: async (files) => {
-            setPhotoUploading(true);
-            setPhotoProgress(0);
-            try {
-                const path = await uploadFile(files[0], 'profile_photo', setPhotoProgress);
-                setFieldValue('profile_image', path);
-            } catch { toast.error('Upload failed'); } finally { setPhotoUploading(false); }
+            await handleProfilePhotoUpload(files[0]);
         },
     });
     const certificationsDrop = useFileDrop({
-        accept: 'image/*',
+        accept: DOCUMENT_ACCEPT,
         multiple: true,
         onFiles: async (files) => {
-            setCertsUploading(true);
-            setCertsProgress(0);
-            try {
-                const paths = await uploadMultipleFiles(files, 'certification', setCertsProgress);
-                setFieldValue('certifications', [...values.certifications, ...paths]);
-            } catch { toast.error('Upload failed'); } finally { setCertsUploading(false); }
+            await handleCertificationsUpload(files);
         },
     });
 
@@ -228,8 +264,10 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                         {t('Auth.email')}
                     </label>
                     <Field
+                        id="coach-email"
                         name="email"
                         type="email"
+                        autoComplete="section-coach email"
                         className={styles.input}
                         placeholder={t('Auth.emailPlaceholder')}
                     />
@@ -242,7 +280,9 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                         {t('Auth.phone')}
                     </label>
                     <Field
+                        id="coach-phone"
                         name="phone"
+                        autoComplete="section-coach tel"
                         className={styles.input}
                         placeholder={t('Auth.phonePlaceholder')}
                     />
@@ -271,12 +311,7 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                                 const file = e.currentTarget.files?.[0];
                                 if (!file) return;
                                 e.currentTarget.value = '';
-                                setPhotoUploading(true);
-                                setPhotoProgress(0);
-                                try {
-                                    const path = await uploadFile(file, 'profile_photo', setPhotoProgress);
-                                    setFieldValue('profile_image', path);
-                                } catch { toast.error('Upload failed'); } finally { setPhotoUploading(false); }
+                                await handleProfilePhotoUpload(file);
                             }}
                         />
                         <ArrowUpload24Regular className={styles.uploadIconSize} />
@@ -296,18 +331,27 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                         <div className="mt-3">
                             <div className="flex items-center justify-between gap-3 bg-white/[0.03] border border-white/5 px-3 py-2.5 rounded-xl group/file">
                                 <div className="flex items-center gap-2.5 min-w-0">
-                                    <img
-                                        src={values.profile_image}
-                                        className="w-8 h-8 object-cover rounded-lg bg-black/20 flex-shrink-0"
-                                        alt="Profile"
-                                    />
+                                    {photoPreviewUrl ? (
+                                        <img
+                                            src={photoPreviewUrl}
+                                            className="w-8 h-8 object-cover rounded-lg bg-black/20 flex-shrink-0"
+                                            alt="Profile"
+                                        />
+                                    ) : (
+                                        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                            <Image24Regular className="w-4 h-4 text-primary" />
+                                        </div>
+                                    )}
                                     <span className="text-xs font-bold text-foreground/80 truncate">
                                         Photo uploaded ✓
                                     </span>
                                 </div>
                                 <button
                                     type="button"
-                                    onClick={() => setFieldValue('profile_image', null)}
+                                    onClick={() => {
+                                        setPhotoPreviewUrl(null);
+                                        setFieldValue('profile_image', null);
+                                    }}
                                     className="text-foreground/30 hover:text-red-400 p-1 hover:bg-red-500/10 rounded-lg transition-all flex-shrink-0"
                                 >
                                     <Dismiss20Regular className="h-4 w-4" />
@@ -337,17 +381,12 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                             name="certifications"
                             className="hidden"
                             multiple
-                            accept="image/*"
+                            accept={DOCUMENT_ACCEPT}
                             onChange={async (e) => {
                                 const newFiles = Array.from(e.currentTarget.files || []);
                                 if (!newFiles.length) return;
                                 e.currentTarget.value = '';
-                                setCertsUploading(true);
-                                setCertsProgress(0);
-                                try {
-                                    const paths = await uploadMultipleFiles(newFiles, 'certification', setCertsProgress);
-                                    setFieldValue('certifications', [...values.certifications, ...paths]);
-                                } catch { toast.error('Upload failed'); } finally { setCertsUploading(false); }
+                                await handleCertificationsUpload(newFiles);
                             }}
                         />
                         <ArrowUpload24Regular className={styles.uploadIconSize} />
@@ -367,19 +406,45 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                     {/* Files List */}
                     {values.certifications.length > 0 && (
                         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {values.certifications.map((cert: string | File, index: number) => (
+                            {values.certifications.map((cert: string | File, index: number) => {
+                                const preview = typeof cert === 'string' ? certPreviews[cert] : undefined;
+                                const isPdf =
+                                    preview?.isPdf ||
+                                    (typeof cert === 'string'
+                                        ? cert.toLowerCase().endsWith('.pdf')
+                                        : cert.type === 'application/pdf' || cert.name.toLowerCase().endsWith('.pdf'));
+                                const imgSrc = isPdf
+                                    ? null
+                                    : typeof cert === 'string'
+                                      ? preview?.url ?? null
+                                      : URL.createObjectURL(cert);
+                                const label =
+                                    typeof cert === 'string'
+                                        ? preview?.name || `Cert ${index + 1} ✓`
+                                        : cert.name;
+                                return (
                                 <div
                                     key={index}
                                     className="flex items-center justify-between gap-3 bg-white/[0.03] border border-white/5 px-3 py-2.5 rounded-xl group/file"
                                 >
                                     <div className="flex items-center gap-2.5 min-w-0">
-                                        <img
-                                            src={typeof cert === 'string' ? cert : URL.createObjectURL(cert)}
-                                            className="w-8 h-8 object-cover rounded-lg bg-black/20 flex-shrink-0"
-                                            alt={`cert-${index}`}
-                                        />
+                                        {imgSrc ? (
+                                            <img
+                                                src={imgSrc}
+                                                className="w-8 h-8 object-cover rounded-lg bg-black/20 flex-shrink-0"
+                                                alt={`cert-${index}`}
+                                            />
+                                        ) : (
+                                            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                                {isPdf ? (
+                                                    <DocumentPdf24Regular className="w-4 h-4 text-primary" />
+                                                ) : (
+                                                    <Image24Regular className="w-4 h-4 text-primary" />
+                                                )}
+                                            </div>
+                                        )}
                                         <span className="text-xs font-bold text-foreground/80 truncate">
-                                            {typeof cert === 'string' ? `Cert ${index + 1} ✓` : cert.name}
+                                            {label}
                                         </span>
                                     </div>
                                     <button
@@ -393,7 +458,8 @@ export function CoachFormInner({ isSubmitting, values, setFieldValue }: CoachFor
                                         <Dismiss20Regular className="h-4 w-4" />
                                     </button>
                                 </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     )}
                     <ErrorMessage name="certifications" component="div" className={styles.error} />
