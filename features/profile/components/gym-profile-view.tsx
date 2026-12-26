@@ -1,7 +1,7 @@
 "use client";
 
 import type { GymProfileViewModel, ProfilePlan } from "../types";
-import { MapPin, Users, Settings, Mail, Share2 } from "lucide-react";
+import { MapPin, Users, Settings, Mail, Share2, Building2 } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
@@ -207,6 +207,8 @@ export const GymProfileView = ({
     return t_root.has(label) ? t_root(label) : match.fallback;
   });
 
+  const [imgError, setImgError] = useState(false);
+
   return (
     <div className={styles.container}>
       {/* Gym Header */}
@@ -214,13 +216,20 @@ export const GymProfileView = ({
         <div className={styles.avatarWrapper}>
           <div className={styles.avatarBorder}>
             <div className={styles.avatarInner}>
-              <Image
-                src={data.image}
-                alt={data.name}
-                fill
-                className={styles.avatarImage}
-                unoptimized
-              />
+              {data.image && !imgError ? (
+                <Image
+                  src={data.image}
+                  alt={data.name}
+                  fill
+                  className={styles.avatarImage}
+                  unoptimized
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="w-full h-full bg-primary/10 flex items-center justify-center text-primary">
+                  <Building2 className="w-16 h-16" />
+                </div>
+              )}
             </div>
           </div>
           <StoryAvatarBadge

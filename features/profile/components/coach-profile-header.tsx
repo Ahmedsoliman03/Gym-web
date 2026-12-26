@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Mail, Settings, Tag, Share2 } from "lucide-react";
+import { Mail, Settings, Tag, Share2, User } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { triggerChatOpen } from "@/features/chat/hooks/use-chat";
@@ -140,6 +140,8 @@ export const CoachProfileHeader = ({
       : value;
   };
 
+  const [imgError, setImgError] = useState(false);
+
   return (
     <div className={styles.container}>
       <div className={styles.contentWrapper}>
@@ -147,13 +149,20 @@ export const CoachProfileHeader = ({
         <div className={styles.avatarWrapper}>
           <div className={styles.avatarBorder}>
             <div className={styles.avatarInner}>
-              <Image
-                src={image}
-                alt={name}
-                fill
-                className={styles.avatarImage}
-                unoptimized
-              />
+              {image && !imgError ? (
+                <Image
+                  src={image}
+                  alt={name}
+                  fill
+                  className={styles.avatarImage}
+                  unoptimized
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="w-full h-full bg-primary/10 flex items-center justify-center text-primary">
+                  <User className="w-16 h-16" />
+                </div>
+              )}
             </div>
           </div>
           <StoryAvatarBadge
