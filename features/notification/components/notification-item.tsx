@@ -56,9 +56,10 @@ const styles = {
     header: "flex items-center justify-between gap-2 mb-1",
     time: "text-[10px] whitespace-nowrap text-foreground/40 font-medium",
     text: "text-xs text-foreground/80 line-clamp-2 leading-relaxed",
-    unreadDot: "w-2 h-2 rounded-full bg-primary shrink-0 mt-1.5 shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]",
+    unreadDot: "w-2 h-2 rounded-full bg-primary shrink-0 shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]",
+    endActions: "flex flex-col items-center justify-between gap-2 shrink-0 pt-1",
     deleteBtn:
-        "absolute top-2 end-2 p-1.5 rounded-lg text-foreground/30 hover:text-red-500 hover:bg-red-500/10 opacity-0 group-hover/notif:opacity-100 transition-all",
+        "p-1.5 rounded-lg text-foreground/30 hover:text-red-500 hover:bg-red-500/10 opacity-0 group-hover/notif:opacity-100 transition-all",
 };
 
 const initials = (name: string) => {
@@ -131,20 +132,21 @@ export const NotificationItem = ({
                 <p className={styles.text}>{text}</p>
             </div>
 
-            {!isRead && <div className={styles.unreadDot} />}
-
-            <button
-                type="button"
-                className={styles.deleteBtn}
-                aria-label={deleteLabel}
-                title={deleteLabel}
-                onClick={(e) => {
-                    e.stopPropagation();
-                    onDelete();
-                }}
-            >
-                <Trash2 size={14} />
-            </button>
+            <div className={styles.endActions}>
+                {!isRead ? <div className={styles.unreadDot} /> : <div className="w-2 h-2" />}
+                <button
+                    type="button"
+                    className={styles.deleteBtn}
+                    aria-label={deleteLabel}
+                    title={deleteLabel}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onDelete();
+                    }}
+                >
+                    <Trash2 size={14} />
+                </button>
+            </div>
         </div>
     );
 };
