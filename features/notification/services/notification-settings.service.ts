@@ -11,6 +11,7 @@ export interface NotificationPreferences {
     reply_vote: boolean;
     job_application: boolean;
     job_save: boolean;
+    gym_coach_added: boolean;
 }
 
 export interface NotificationSettings {
