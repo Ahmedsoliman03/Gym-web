@@ -27,12 +27,14 @@ const GROUPS: Group[] = [
         keys: ['post_comment', 'comment_vote', 'comment_reply', 'reply_vote'],
     },
     { labelKey: 'notif_group_jobs', keys: ['job_application', 'job_save'] },
+    { labelKey: 'notif_group_pt', keys: ['gym_coach_added'] },
 ];
 
 // Clients can't create posts, so post votes/shares/saves/comments (and the
 // job group, which is gym/coach-only) can never notify a client — only
 // interactions on a comment/reply they themselves wrote apply.
 const CLIENT_VISIBLE_KEYS = new Set<PrefKey>(['comment_vote', 'comment_reply', 'reply_vote']);
+const COACH_ONLY_KEYS = new Set<PrefKey>(['gym_coach_added']);
 
 const ALL_KEYS: PrefKey[] = GROUPS.flatMap((g) => g.keys);
 
@@ -54,13 +56,14 @@ export function NotificationsSection() {
         return <div className={s.rowDesc}>{t('notificationsLoadError')}</div>;
     }
 
-    const groups =
-        profile?.userType === 'client'
-            ? GROUPS.map((g) => ({
-                  ...g,
-                  keys: g.keys.filter((k) => CLIENT_VISIBLE_KEYS.has(k)),
-              })).filter((g) => g.keys.length > 0)
-            : GROUPS;
+    const groups = GROUPS.map((g) => ({
+        ...g,
+        keys: g.keys.filter((k) => {
+            if (profile?.userType === 'client') return CLIENT_VISIBLE_KEYS.has(k);
+            if (COACH_ONLY_KEYS.has(k)) return profile?.userType === 'coach';
+            return true;
+        }),
+    })).filter((g) => g.keys.length > 0);
 
     const dirty = ALL_KEYS.some((k) => draft[k] !== data.preferences[k]);
 
