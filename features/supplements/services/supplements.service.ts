@@ -10,7 +10,7 @@ import type {
 export const getSupplementProducts = async (
   params: SupplementQueryParams,
 ): Promise<SupplementListResponse> => {
-  const { data } = await api.get<SupplementListResponse>('/platform/api/supplements/products/', {
+  const { data } = await api.get<SupplementListResponse>('/api/supplements/products/', {
     params: {
       q: params.q || undefined,
       category: params.category && params.category !== 'all' ? params.category : undefined,
@@ -33,7 +33,7 @@ export const useSupplementProducts = (params: SupplementQueryParams) =>
   });
 
 export const getSupplementProductDetail = async (id: number): Promise<SupplementProduct> => {
-  const { data } = await api.get<SupplementProduct>(`/platform/api/supplements/products/${id}/`);
+  const { data } = await api.get<SupplementProduct>(`/api/supplements/products/${id}/`);
   return data;
 };
 
@@ -45,7 +45,7 @@ export const useSupplementProductDetail = (id: number | null) =>
   });
 
 export const getSupplementFilters = async (): Promise<SupplementFiltersResponse> => {
-  const { data } = await api.get<SupplementFiltersResponse>('/platform/api/supplements/filters/');
+  const { data } = await api.get<SupplementFiltersResponse>('/api/supplements/filters/');
   return data;
 };
 
@@ -58,7 +58,7 @@ export const useSupplementFilters = () =>
 
 export const trackAndOpenStore = async (listingId: number, fallbackUrl: string) => {
   try {
-    const { data } = await api.post<{ productUrl: string }>(`/platform/api/supplements/listings/${listingId}/click/`);
+    const { data } = await api.post<{ productUrl: string }>(`/api/supplements/listings/${listingId}/click/`);
     window.open(data.productUrl || fallbackUrl, '_blank', 'noopener,noreferrer');
   } catch {
     window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
