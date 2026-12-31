@@ -13,9 +13,9 @@ const styles = {
       ${isOpen ? 'border-primary/30 ring-4 ring-primary/10' : 'border-transparent'}
       ${disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}
     `,
-    placeholder: "text-foreground/40 text-sm font-medium",
-    value: "text-foreground text-sm font-bold truncate pr-6",
-    chevronWrapper: "absolute inset-y-0 right-3 flex items-center text-foreground/40 pointer-events-none transition-colors duration-200",
+    placeholder: "text-foreground/40 text-sm font-medium truncate pe-6",
+    value: "text-foreground text-sm font-bold truncate pe-6",
+    chevronWrapper: "absolute inset-y-0 end-3 flex items-center text-foreground/40 pointer-events-none transition-colors duration-200",
     chevron: (isOpen: boolean) => `h-5 w-5 transition-transform duration-300 ${isOpen ? 'rotate-180 text-primary' : ''}`,
     dropdown: (openUpwards?: boolean) => `absolute z-50 w-full ${openUpwards ? 'bottom-full mb-2' : 'mt-2'} bg-[#161B2B] border border-white/5 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-xl`,
     optionsList: "max-h-48 overflow-y-auto py-1 custom-scrollbar",
