@@ -429,7 +429,7 @@ export function WeightProgress() {
             {etaWeeks !== null && etaWeeks <= 104 && (
               <span className="text-xs font-bold text-primary">
                 {isRtl
-                  ? `بالمعدل ده هتوصل خلال ~${etaWeeks} ${etaWeeks === 1 ? 'أسبوع' : 'أسابيع'}`
+                  ? `بهذا المعدل ستصل خلال ~${etaWeeks} ${etaWeeks === 1 ? 'أسبوع' : 'أسابيع'}`
                   : `At this pace, ~${etaWeeks} week${etaWeeks === 1 ? '' : 's'} to go`}
               </span>
             )}
@@ -449,10 +449,10 @@ export function WeightProgress() {
         <div className="mb-8 rounded-2xl border border-dashed border-white/10 bg-black/20 px-6 py-10 text-center relative z-10">
           <Sparkles size={22} className="text-primary mx-auto mb-3" />
           <p className="text-sm font-bold text-white">
-            {isRtl ? 'لسه معندكش أي قراءة وزن مسجلة' : "You haven't logged a weight yet"}
+            {isRtl ? 'لا توجد أي قراءات وزن مسجلة بعد' : "You haven't logged a weight yet"}
           </p>
           <p className="text-xs text-foreground/40 mt-1">
-            {isRtl ? 'سجّل أول قراءة تحت عشان تبدأ تتابع رحلتك' : 'Log your first entry below to start tracking your journey'}
+            {isRtl ? 'سجّل أول قراءة أدناه لتبدأ متابعة رحلتك' : 'Log your first entry below to start tracking your journey'}
           </p>
         </div>
       ) : (

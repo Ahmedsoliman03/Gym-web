@@ -63,11 +63,11 @@ export function GoalSetupCard({
       <h3 className="text-lg font-black text-white mb-1">
         {isEditing
           ? (isRtl ? 'غيّر وزنك المستهدف' : 'Change your target weight')
-          : (isRtl ? 'حدد هدفك عشان نقدر نتابع تقدمك' : 'Set your goal so we can track your progress')}
+          : (isRtl ? 'حدد هدفك لنتمكن من متابعة تقدمك' : 'Set your goal so we can track your progress')}
       </h3>
       <p className="text-xs text-foreground/50 mb-6">
         {isRtl
-          ? 'الوزن المستهدف بيخلي كل الإحصائيات والرسم البياني تحت يبقوا مفيدين ليك فعلاً.'
+          ? 'يساعد الوزن المستهدف على جعل الإحصائيات والرسم البياني أدناه مفيدين لك فعلاً.'
           : 'Your target weight is what makes the stats and chart below actually useful to you.'}
       </p>
 
