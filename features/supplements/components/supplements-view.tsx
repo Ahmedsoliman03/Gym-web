@@ -82,8 +82,9 @@ export function SupplementsView() {
             </p>
           </div>
           {totalCount > 0 && (
-            <div className="text-xs sm:text-sm font-semibold text-foreground/60">
-              {t('resultsCount', { count: totalCount })}
+            <div className="flex flex-col items-start md:items-end gap-0.5 text-xs sm:text-sm font-semibold text-foreground/60">
+              <span>{t('storesCountLabel', { count: filters?.stores?.length ?? 17 })}</span>
+              <span>{t('productsCountLabel', { count: totalCount })}</span>
             </div>
           )}
         </div>
