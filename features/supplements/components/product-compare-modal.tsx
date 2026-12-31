@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
-import { ExternalLink, Package, CheckCircle2, XCircle, X, Award } from 'lucide-react';
+import { ExternalLink, CheckCircle2, XCircle, X, Award } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { trackAndOpenStore, useSupplementProductDetail } from '../services/supplements.service';
+import { SupplementImage } from './supplement-image';
 import type { SupplementProduct } from '../types';
 
 interface ProductCompareModalProps {
@@ -40,16 +41,13 @@ export function ProductCompareModal({ product, onClose }: ProductCompareModalPro
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div className="flex items-center gap-4">
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5 flex items-center justify-center">
-              {product.imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={product.imageUrl}
-                  alt={product.title}
-                  className="h-full w-full object-contain p-1"
-                />
-              ) : (
-                <Package className="h-7 w-7 text-primary/70" />
-              )}
+              <SupplementImage
+                src={product.imageUrl}
+                alt={product.title}
+                loading="eager"
+                className="h-full w-full object-contain p-1"
+                fallbackClassName="h-7 w-7 text-primary/70"
+              />
             </div>
             <div>
               {product.brand && (

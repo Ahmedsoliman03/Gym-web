@@ -7,6 +7,7 @@ import { CustomSelect } from '@/components/ui/custom-select';
 import { useSupplementFilters, useSupplementProducts } from '../services/supplements.service';
 import type { SupplementProduct, SupplementQueryParams } from '../types';
 import { ProductCompareModal } from './product-compare-modal';
+import { SupplementImage } from './supplement-image';
 
 const CATEGORY_KEYS = [
   'all',
@@ -222,17 +223,11 @@ export function SupplementsView() {
               >
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-black/30 border border-white/5 mb-3.5 flex items-center justify-center">
-                    {item.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={item.imageUrl}
-                        alt={item.title}
-                        loading="lazy"
-                        className="h-full w-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
-                      />
-                    ) : (
-                      <Package className="h-12 w-12 text-foreground/25" />
-                    )}
+                    <SupplementImage
+                      src={item.imageUrl}
+                      alt={item.title}
+                      className="h-full w-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
+                    />
 
                     <span className="absolute top-2.5 left-2.5 rounded-full bg-black/75 border border-white/10 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm">
                       {t('storesBadge', { count: item.storesCount })}
