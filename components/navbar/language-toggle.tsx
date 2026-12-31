@@ -13,6 +13,12 @@ export function LanguageToggle() {
 
   const toggleLanguage = () => {
     const nextLocale = locale === 'en' ? 'ar' : 'en';
+    if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+      const host = window.location.hostname.toLowerCase();
+      const domainPart =
+        host === 'gymspot.fit' || host.endsWith('.gymspot.fit') ? '; domain=.gymspot.fit' : '';
+      document.cookie = `GYMSPOT_LOCALE=${nextLocale}; path=/; max-age=31536000; samesite=lax${domainPart}`;
+    }
     const search = typeof window !== 'undefined' ? window.location.search : '';
     const hash = typeof window !== 'undefined' ? window.location.hash : '';
     router.replace(`${pathname}${search}${hash}`, { locale: nextLocale });
