@@ -921,6 +921,8 @@
     "title": "Supplement Price Finder",
     "subtitle": "Search creatine, whey protein, and pre-workouts across Egypt's top supplement stores, compare prices, and jump straight to the best offer.",
     "resultsCount": "{count} products found",
+    "storesCountLabel": "Stores: {count}",
+    "productsCountLabel": "Products: {count}",
     "searchPlaceholder": "Search creatine, whey, Muscle Add, Optimum Nutrition...",
     "maxPricePlaceholder": "Max EGP",
     "allBrands": "All Brands",
