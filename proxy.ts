@@ -83,9 +83,11 @@ export default function proxy(request: NextRequest) {
         publicPaths.includes(pathnameWithoutLocale) ||
         publicShareDetailPattern.test(pathnameWithoutLocale);
 
-    // Get current locale or default to 'en'
-    const localeMatch = pathWithoutBase.match(/^\/(en|ar)/);
-    const locale = localeMatch ? localeMatch[1] : 'en';
+    // Get current locale or fall back to cross-app shared locale cookie
+    const localeMatch = pathWithoutBase.match(/^\/(en|ar)(?=\/|$)/);
+    const sharedLocaleRaw = request.cookies.get('GYMSPOT_LOCALE')?.value;
+    const sharedLocale = sharedLocaleRaw === 'ar' || sharedLocaleRaw === 'en' ? sharedLocaleRaw : null;
+    const locale = localeMatch ? localeMatch[1] : sharedLocale || 'en';
 
     const stripLocale = (path: string) =>
         path
@@ -213,7 +215,21 @@ export default function proxy(request: NextRequest) {
         return NextResponse.rewrite(new URL(`/platform/${botLocale}`, request.url));
     }
 
+    if (!localeMatch && sharedLocale && !(pathWithoutBase === '/' && isSocialBot)) {
+        const target = request.nextUrl.clone();
+        target.pathname = `/${sharedLocale}${pathWithoutBase === '/' ? '' : pathWithoutBase}`;
+        return NextResponse.redirect(target);
+    }
+
     const response = intlMiddleware(request);
+    if (localeMatch) {
+        response.cookies.set('GYMSPOT_LOCALE', locale, {
+            domain: process.env.COOKIE_DOMAIN || undefined,
+            path: '/',
+            maxAge: 60 * 60 * 24 * 365,
+            sameSite: 'lax',
+        });
+    }
     if (hasStaleCookies || isReauthLogin) {
         const cookieDomain = process.env.COOKIE_DOMAIN;
         const secureFlag = process.env.NODE_ENV === 'production' ? '; Secure' : '';
