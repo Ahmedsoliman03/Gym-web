@@ -66,7 +66,11 @@ const redirectToLogin = () => {
     const isOnAuthPage = authPaths.some(
         (p) => pathWithoutLocale === p || pathWithoutLocale.startsWith(`${p}/`)
     );
-    const isOnPublicPage = ['/', '/gyms', '/coaches'].includes(pathWithoutLocale);
+    const publicPaths = ['/', '/gyms', '/coaches', '/about', '/contact'];
+    const publicShareDetailPattern = /^\/(coaches|gyms|community|jobs)\/[^/]+$/;
+    const isOnPublicPage =
+        publicPaths.includes(pathWithoutLocale) ||
+        publicShareDetailPattern.test(pathWithoutLocale);
     if (!isOnAuthPage && !isOnPublicPage) {
         const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
         const base = window.location.pathname.startsWith('/platform') ? '/platform' : (window.location.pathname.startsWith('/system') ? '/system' : '');
