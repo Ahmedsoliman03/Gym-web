@@ -27,7 +27,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || message.trim().length < 5) return;
+    if (!name.trim() || !email.trim() || !message.trim()) return;
     setSubmitting(true);
     try {
       await api.post('/api/core/contact/', {
@@ -220,7 +220,7 @@ export default function ContactPage() {
                 <textarea
                   id="contact-message"
                   required
-                  minLength={5}
+                  minLength={1}
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -232,7 +232,7 @@ export default function ContactPage() {
               <div className="flex justify-end pt-2">
                 <button
                   type="submit"
-                  disabled={submitting || !name.trim() || !email.trim() || message.trim().length < 5}
+                  disabled={submitting}
                   className="inline-flex items-center gap-2 rounded-xl bg-[#22C55E] px-6 py-3 text-sm font-extrabold text-black hover:brightness-110 disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
