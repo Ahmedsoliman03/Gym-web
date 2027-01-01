@@ -12,6 +12,15 @@ import {
   SUPPORT_WHATSAPP_URL,
 } from '@/components/shared/contact-support';
 
+interface FormErrors {
+  name?: string;
+  email?: string;
+  phone?: string;
+  message?: string;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function ContactPage() {
   const t = useTranslations('Contact');
   const locale = useLocale();
@@ -22,12 +31,28 @@ export default function ContactPage() {
   const [phone, setPhone] = useState('');
   const [topic, setTopic] = useState('general');
   const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (!name.trim()) next.name = t('errName');
+    if (!email.trim()) next.email = t('errEmailRequired');
+    else if (!EMAIL_RE.test(email.trim())) next.email = t('errEmailInvalid');
+    const digits = phone.replace(/\D/g, '');
+    if (phone.trim() && digits.length < 8) next.phone = t('errPhoneInvalid');
+    if (!message.trim()) next.message = t('errMessageRequired');
+    else if (message.trim().length < 5) next.message = t('errMessageMin');
+    return next;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+    const nextErrors = validate();
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
     setSubmitting(true);
     try {
       await api.post('/api/core/contact/', {
@@ -45,12 +70,16 @@ export default function ContactPage() {
       setPhone('');
       setTopic('general');
       setMessage('');
+      setErrors({});
     } catch {
       toast.error(t('errorToast'));
     } finally {
       setSubmitting(false);
     }
   };
+
+  const inputBorder = (hasErr?: string) =>
+    hasErr ? 'border-red-500/70 focus:border-red-500' : 'border-white/10 focus:border-[#22C55E]';
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0B0F1A] text-white py-12 px-4 sm:px-6 lg:px-8">
@@ -148,7 +177,7 @@ export default function ContactPage() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="contact-name" className="block text-xs font-bold text-gray-300">
@@ -156,12 +185,15 @@ export default function ContactPage() {
                   </label>
                   <input
                     id="contact-name"
-                    required
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                    }}
                     placeholder={t('namePlaceholder')}
-                    className="w-full h-11 rounded-xl bg-[#0D121F] border border-white/10 px-3.5 text-sm text-white outline-none focus:border-[#22C55E]"
+                    className={`w-full h-11 rounded-xl bg-[#0D121F] border px-3.5 text-sm text-white outline-none ${inputBorder(errors.name)}`}
                   />
+                  {errors.name ? <p className="text-xs text-red-400">{errors.name}</p> : null}
                 </div>
                 <div className="space-y-1.5">
                   <label htmlFor="contact-email" className="block text-xs font-bold text-gray-300">
@@ -171,12 +203,15 @@ export default function ContactPage() {
                     id="contact-email"
                     type="email"
                     dir="ltr"
-                    required
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
                     placeholder={t('emailPlaceholder')}
-                    className="w-full h-11 rounded-xl bg-[#0D121F] border border-white/10 px-3.5 text-sm text-white text-start outline-none focus:border-[#22C55E]"
+                    className={`w-full h-11 rounded-xl bg-[#0D121F] border px-3.5 text-sm text-white text-start outline-none ${inputBorder(errors.email)}`}
                   />
+                  {errors.email ? <p className="text-xs text-red-400">{errors.email}</p> : null}
                 </div>
               </div>
 
@@ -189,13 +224,17 @@ export default function ContactPage() {
                     id="contact-phone"
                     dir="ltr"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
+                    }}
                     placeholder={t('phonePlaceholder')}
-                    className="w-full h-11 rounded-xl bg-[#0D121F] border border-white/10 px-3.5 text-sm text-white text-start outline-none focus:border-[#22C55E]"
+                    className={`w-full h-11 rounded-xl bg-[#0D121F] border px-3.5 text-sm text-white text-start outline-none ${inputBorder(errors.phone)}`}
                   />
+                  {errors.phone ? <p className="text-xs text-red-400">{errors.phone}</p> : null}
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-topic" className="block text-xs font-bold text-gray-300">
+                  <label className="block text-xs font-bold text-gray-300">
                     {t('topicLabel')}
                   </label>
                   <CustomSelect
@@ -219,14 +258,16 @@ export default function ContactPage() {
                 </label>
                 <textarea
                   id="contact-message"
-                  required
-                  minLength={1}
                   rows={5}
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                  }}
                   placeholder={t('messagePlaceholder')}
-                  className="w-full rounded-xl bg-[#0D121F] border border-white/10 p-3.5 text-sm text-white outline-none focus:border-[#22C55E]"
+                  className={`w-full rounded-xl bg-[#0D121F] border p-3.5 text-sm text-white outline-none ${inputBorder(errors.message)}`}
                 />
+                {errors.message ? <p className="text-xs text-red-400">{errors.message}</p> : null}
               </div>
 
               <div className="flex justify-end pt-2">
