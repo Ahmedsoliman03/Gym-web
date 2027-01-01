@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api } from '@/utils/axios';
+import { CustomSelect } from '@/components/ui/custom-select';
 import {
   SUPPORT_EMAIL,
   SUPPORT_EMAIL_URL,
@@ -197,18 +198,18 @@ export default function ContactPage() {
                   <label htmlFor="contact-topic" className="block text-xs font-bold text-gray-300">
                     {t('topicLabel')}
                   </label>
-                  <select
-                    id="contact-topic"
+                  <CustomSelect
                     value={topic}
-                    onChange={(e) => setTopic(e.target.value)}
-                    className="w-full h-11 rounded-xl bg-[#0D121F] border border-white/10 px-3.5 text-sm text-white outline-none focus:border-[#22C55E]"
-                  >
-                    <option value="general">{t('topicGeneral')}</option>
-                    <option value="partnership">{t('topicPartnership')}</option>
-                    <option value="coaching">{t('topicCoaching')}</option>
-                    <option value="meeting">{t('topicMeeting')}</option>
-                    <option value="support">{t('topicSupport')}</option>
-                  </select>
+                    onChange={setTopic}
+                    placeholder={t('topicLabel')}
+                    options={[
+                      { value: 'general', label: t('topicGeneral') },
+                      { value: 'partnership', label: t('topicPartnership') },
+                      { value: 'coaching', label: t('topicCoaching') },
+                      { value: 'meeting', label: t('topicMeeting') },
+                      { value: 'support', label: t('topicSupport') },
+                    ]}
+                  />
                 </div>
               </div>
 
