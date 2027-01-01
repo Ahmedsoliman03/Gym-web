@@ -72,7 +72,7 @@ export default function proxy(request: NextRequest) {
         pathnameWithoutLocale === path || pathnameWithoutLocale.startsWith(`${path}/`)
     );
 
-    const publicPaths = ['/', '/gyms', '/coaches', '/supplements', '/about' /* , '/plans' */];
+    const publicPaths = ['/', '/gyms', '/coaches', '/supplements', '/about', '/contact' /* , '/plans' */];
     const publicShareDetailPattern = /^\/(coaches|gyms|community|jobs)\/[^/]+$/;
     const isPublicPath =
         publicPaths.includes(pathnameWithoutLocale) ||
