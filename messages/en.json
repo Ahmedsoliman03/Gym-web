@@ -1841,6 +1841,12 @@
     "successTitle": "Message Sent Successfully!",
     "successDesc": "Thank you for reaching out. Our team received your message and will reply to your email shortly.",
     "sendAnother": "Send another message",
-    "errorToast": "Failed to send message. Please try again."
+    "errorToast": "Failed to send message. Please try again.",
+    "errName": "Please enter your full name.",
+    "errEmailRequired": "Please enter your email address.",
+    "errEmailInvalid": "Please enter a valid email address.",
+    "errPhoneInvalid": "Please enter a valid phone number.",
+    "errMessageRequired": "Please enter your message.",
+    "errMessageMin": "Message must be at least 5 characters."
   }
 }
