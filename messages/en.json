@@ -1809,7 +1809,8 @@
   },
   "Contact": {
     "badge": "Support & Inquiries",
-    "title": "Contact Us",
+    "title": "Contact",
+    "highlight": "Us",
     "subtitle": "Have a question, partnership idea, or want to schedule a meeting? Reach us directly or send us a message below.",
     "whatsappTitle": "WhatsApp Support",
     "whatsappDesc": "Chat directly with our team for fast support, onboarding help, or inquiries.",
