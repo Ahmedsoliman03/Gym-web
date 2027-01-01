@@ -6,6 +6,7 @@ import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Send } from 'lucide-re
 import toast from 'react-hot-toast';
 import { api } from '@/utils/axios';
 import { CustomSelect } from '@/components/ui/custom-select';
+import { PageHeader } from '@/components/ui/page-header';
 import {
   SUPPORT_EMAIL,
   SUPPORT_EMAIL_URL,
@@ -82,20 +83,14 @@ export default function ContactPage() {
     hasErr ? 'border-red-500/70 focus:border-red-500' : 'border-white/10 focus:border-[#22C55E]';
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0B0F1A] text-white py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-10">
-        {/* Header */}
-        <div className="text-center space-y-3">
-          <span className="inline-flex items-center rounded-full border border-[#22C55E]/30 bg-[#22C55E]/10 px-3.5 py-1 text-xs font-bold text-[#22C55E]">
-            {t('badge')}
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-            {t('title')}
-          </h1>
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-gray-400">
-            {t('subtitle')}
-          </p>
-        </div>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="pt-20 sm:pt-24 pb-20 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto text-white">
+      <PageHeader
+        title={t('title')}
+        highlight={t('highlight')}
+        description={t('subtitle')}
+      />
+
+      <div className="max-w-4xl mx-auto mt-8 sm:mt-12 space-y-10">
 
         {/* Section 1: Direct Contact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
