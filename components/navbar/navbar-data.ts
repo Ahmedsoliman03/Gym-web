@@ -37,6 +37,7 @@ export function buildNavEntries(
       ]),
       // { type: 'link', label: t('plans'), href: '/plans' },
       { type: 'link', label: t('about'), href: '/about' },
+      { type: 'link', label: t('contactUs'), href: '/contact' },
     ];
   }
 
@@ -51,6 +52,7 @@ export function buildNavEntries(
     ...groupOrLink(t('careers'), careersItems),
     // { type: 'link', label: t('plans'), href: '/plans' },
     { type: 'link', label: t('about'), href: '/about' },
+    { type: 'link', label: t('contactUs'), href: '/contact' },
   ];
 }
 

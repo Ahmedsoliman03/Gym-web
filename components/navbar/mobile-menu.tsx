@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ChevronDown, LifeBuoy, LogOut, Mail, MoreHorizontal, User, X } from 'lucide-react';
+import { ChevronDown, LogOut, MoreHorizontal, User, X } from 'lucide-react';
 import { Link } from '@/i18n/routing';
-import { SUPPORT_EMAIL, SUPPORT_EMAIL_URL, SUPPORT_WHATSAPP_URL } from '@/components/shared/contact-support';
 import { styles } from './navbar.styles';
 import { BrandLogo } from './brand-logo';
 import type { AccountEntry, NavEntry } from './types';
@@ -242,24 +241,6 @@ export function MobileMenu({
                           </div>
                         );
                       })}
-                      <a
-                        href={SUPPORT_WHATSAPP_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={closeAll}
-                        className={styles.mobileMoreItem}
-                      >
-                        <LifeBuoy size={16} />
-                        <span>{t('contactSupport')} (01159133110)</span>
-                      </a>
-                      <a
-                        href={SUPPORT_EMAIL_URL}
-                        onClick={closeAll}
-                        className={styles.mobileMoreItem}
-                      >
-                        <Mail size={16} />
-                        <span dir="ltr">{SUPPORT_EMAIL}</span>
-                      </a>
                     </div>
                   </div>
                 </div>
